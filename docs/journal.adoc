@@ -1,0 +1,47 @@
+:toc: auto
+
+= CIIC4082 Semester Project Journal
+
+In this .adoc file I will keep a record of all my actions regarding the completion of the stiputaled link:contract.adoc[contract].  
+
+== October 17th, 2026
+
+I deleted the previous repository containing the demo provided by the FamiconParty website, as I gotten lost and lost track of the lessons. I will take another approach now, leveraging the book for knowledge, but also utilizing AI to guide me. I will be using ChatGPT Sol 5.6. The AI *will not* write a single line of code. I will utilize it to source tutorials and learn necessary concepts for the completion of this project.
+
+I provided the chat bot with the contract .adoc and prompted:
+
+----
+ You are now my tutor for completing my computer architecture project.
+I was given a contract by the professor, and I have included it in this message.
+Firstly I want you to create a concise .adoc with the requirements of the project and the grading rubric in table form. 
+----
+
+This prompt produced: link:nes_project_requirements.adoc[the requirements].
+
+Afterwards I promped it with:
+
+----
+Assume I know only the basic of assembly. 
+The deadline is December 3rd, but I want the project to be finished by November 27.
+Provide a roadmap with three milestones, without any of the suggested implementations or bonuses. (November 27 being the day of the third).
+Provide the output in a .adoc file.
+The roadmap must include the acquisitions of concepts and knowledge regarding NES assembly.
+----
+
+This prompt produced: link:nes_learning_roadmap.adoc[the learning roadmap].
+
+The given roadmap is broad, so I prompted it to 'zoom into' the current milestone.
+
+----
+Utilizing the contents and concepts to learn and deliverables from the first milestone, source and provide chronological list of study references. They can be websites, videos, books. Break down the first milestone into two sprints and divide the deliverables and concepts between them.
+Return a .adoc file with two sections: the study references, along with a sentence describing what concept/concepts they teach and the division of the milestone into two sprints.
+----
+
+This prompt produced: link:milestone1/nes_milestone_1_study_sprints.adoc[milestone one study guide.]
+
+I read through the first entry of the table, the NES basics. I took notes and recognized some key words from FamiCon party, but I still believe it practical to begin from zero.
+
+I started reading the second entry of the table, Easy 6502, but got side tracked as I realized I would need to re-learn basic binary arithmetic. I watched this video link:https://www.youtube.com/watch?v=-f6fjBhu8eA[
+Binary number Addition/ subtraction/ Multiplication/ Division | Matehematical/ Arithmetic operations]
+
+I will ended today just before starting link:https://skilldrick.github.io/easy6502/#branching[branching].

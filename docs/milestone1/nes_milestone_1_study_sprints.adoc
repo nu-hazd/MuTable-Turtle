@@ -1,0 +1,107 @@
+= NES Multiplication Game: Milestone 1 Study Plan
+:toc: none
+:table-caption!:
+
+*Milestone 1:* NES fundamentals and working foundation  |  *October 17–31, 2026*  |  *Assumed background:* basic assembly.
+
+== Study References (Chronological)
+
+Read these in order, alongside the sprint work below; focus on the linked topics rather than every advanced section of each reference.
+
+[cols="^1,2,5,6",options="header",stripes="even"]
+|===
+| # | Study dates | Reference | Concepts taught
+
+| 1 | Oct 17
+| https://www.nesdev.org/wiki/Before_the_basics[NESdev: Before the Basics]
+| Introduces the NES CPU, PPU, cartridges, RAM/ROM, and the hardware limitations that distinguish console programming from ordinary assembly.
+
+| 2 | Oct 17–19
+| https://skilldrick.github.io/easy6502/[Easy 6502: Interactive Tutorial]
+| Reinforces A/X/Y registers, flags, addressing modes, branches, loops, stack operations, and subroutines through small 6502 programs.
+
+| 3 | Oct 19
+| https://www.nesdev.org/wiki/Programming_Basics[NESdev: Programming Basics]
+| Connects 6502 instructions and stack behavior to programming on the NES, including instructions and addressing conventions.
+
+| 4 | Oct 20
+| https://www.nesdev.org/wiki/CPU_memory_map[NESdev: CPU Memory Map]
+| Explains zero page, stack RAM, mirrored addresses, memory-mapped PPU/I/O registers, and the cartridge ROM address range.
+
+| 5 | Oct 21
+| https://www.nesdev.org/wiki/INES[NESdev: iNES ROM Format]
+| Describes the `.nes` file header, program ROM (PRG), graphics ROM (CHR), and how the emulator identifies a cartridge.
+
+| 6 | Oct 22
+| https://cc65.github.io/doc/ca65.html[cc65: ca65 User's Guide]
+| Introduces assembler directives, labels, segments, and source-to-object assembly syntax needed to understand a NES ROM build.
+
+| 7 | Oct 22–23
+| https://github.com/bbbradsmith/NES-ca65-example[Minimal NES Example Using ca65]
+| Shows how an assembly source file, linker configuration, ROM data, and build process fit into a loadable NES program.
+
+| 8 | Oct 23
+| https://www.nesdev.org/wiki/Init_code[NESdev: Init Code]
+| Explains reset-time CPU/PPU initialization, stack setup, interrupt configuration, and why hardware must be prepared before rendering.
+
+| 9 | Oct 24
+| https://github.com/nesdev-org/MesenCE[Mesen Community Edition]
+| Provides an NES emulator and debugging tools for examining program execution, CPU registers, memory, and on-screen output.
+
+| 10 | Oct 25–26
+| https://www.nesdev.org/wiki/PPU_registers[NESdev: PPU Registers] and https://www.nesdev.org/wiki/PPU_nametables[NESdev: PPU Nametables]
+| Explain how CPU-visible PPU registers control rendering and how background tiles and attribute data form the on-screen scene.
+
+| 11 | Oct 27
+| https://www.nesdev.org/wiki/OAM[NESdev: PPU OAM (Sprites)] and https://www.nesdev.org/wiki/PPU_palettes[NESdev: PPU Palettes]
+| Explain sprite positions, tile selection, OAM updates, and the separate sprite/background color palettes.
+
+| 12 | Oct 28–29
+| https://www.nesdev.org/wiki/The_frame_and_NMIs[NESdev: The Frame and NMIs]
+| Explains VBlank, NMI, frame synchronization, and when graphics updates can safely occur.
+
+| 13 | Oct 30–31
+| https://www.nesdev.org/wiki/Controller_Reading[NESdev: Controller Reading]
+| Explains the controller's `$4016`/`$4017` interface and how individual button states, including A and B, are read.
+|===
+
+== Milestone 1: Two Sprints
+
+=== Sprint 1: CPU, Memory, Toolchain, and Boot
+
+*Dates:* October 17–24, 2026  |  *References:* 1–9
+
+*Concepts to acquire:*
+
+* 6502 A/X/Y registers, status flags, common addressing modes, conditionals, loops, `JSR`/`RTS`, and stack operations.
+* NES CPU memory map; zero page versus stack; RAM, PRG-ROM, CHR-ROM, and memory-mapped hardware registers.
+* NES ROM structure, assembler/linker roles, reset startup, and basic emulator debugging.
+
+*Deliverables:*
+
+* [ ] A `.nes` ROM assembles successfully and reliably starts in an NES emulator.
+* [ ] A minimal initialized program reaches a stable main loop without resetting or freezing.
+* [ ] CPU registers and a changing RAM value can be inspected in the debugger.
+* [ ] Short notes explain CPU versus PPU, the key CPU memory regions, and the ROM build/startup path.
+
+*Sprint acceptance check:* Restart the ROM multiple times, verify that execution consistently reaches the main loop, and demonstrate the RAM value in the debugger.
+
+=== Sprint 2: Graphics, Input, and Stable Frames
+
+*Dates:* October 25–31, 2026  |  *References:* 10–13 (reuse reference 9 to debug)
+
+*Concepts to acquire:*
+
+* PPU registers, pattern tiles, nametables, palettes, sprites, OAM, and the difference between background and sprite graphics.
+* VBlank, NMI, frame timing, and synchronized per-frame updates.
+* Controller polling and A/B button states; observing input-driven changes in an emulator.
+
+*Deliverables:*
+
+* [ ] The dinosaur and at least one obstacle appear visibly and reliably in the emulator.
+* [ ] The dinosaur's position changes visibly, demonstrating basic movement.
+* [ ] Pressing A and B produces distinguishable, observable input responses (full answer-selection logic is not yet required).
+* [ ] Frame updates run consistently without obvious flicker, instability, or input loss during a basic emulator test.
+* [ ] Short notes explain which registers or memory areas control graphics, sprites, input, and frame synchronization.
+
+*Milestone 1 acceptance check (October 31):* Demonstrate one ROM that boots reliably, displays the dinosaur and obstacle, shows movement and A/B input responses, and updates consistently across frames.

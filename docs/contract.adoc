@@ -1,0 +1,25 @@
+
+Hola Juan,
+
+A continuación los términos del proyecto NES:
+
+El objetivo del juego es hacer el juego de Dinosaurio T-Rex: https://trex-runner.com/. Sin embargo, la idea es que las personas resuelvan problemas de las tablas de multiplicar para que el dinosaurio salte.
+Al aparecer un obstáculo, debe aparecer en la parte superior de la pantalla grande el problema a resolver. Por ejemplo”4x3”. Abajo habrán dos opciones posibles que se seleccionarán con los botones A y B. Si la persona presiona la respuesta correcta en el momento adecuado, el dinosaurio saltará sin chocarse con el obstáculo.
+Mientras el problema está en pantalla, en alguna parte (por ejemplo esquina superior derecha) debe aparecer el problema siguiente para que la persona se prepare.
+La dificultad del juego irá aumentando a medida que se superan los obstáculos. Cada cierto número de saltos, se incrementará la velocidad.
+El juego deberá hacer scrolling. OPCIONAL, se puede hacer uso del Sprite zero para hacer doble scrolling a dos velocidades diferentes (pista y horizonte).
+El personaje deberá tener al menos 3 colores y el background deberá tener por lo menos 4 elementos diferentes (nubes, aves, arbustos, etc). (OPCIONAL: se puede ir cambiando la hora del día a medida que se va avanzando).
+Se debe llevar conteo de los puntos, por ejemplo, dependiendo del nivel de dificultad del problema y el número de saltos. A discreción del estudiante.
+
+RÚBRICA:
+
+Funcionalidad (elementos1-3): 50 puntos
+Sistema de dificultad (elementos 4 y 7): 20 puntos
+Elementos gráficos (5 y 6): 30 puntos
+
+OPCIONALES: Puntos de bono - a negociar. El estudiante puede proponer otras mejoras y se tendrán en cuenta. La cantidad máxima de bonificación es de 20 puntos.
+
+Plaza de entrega: El día en el calendario académico para no evaluar elementos de más del 5%.
+
+REUNIONES DE PROGRESO: A discreción del estudiante, pero se recomiendo al menos una reunión mensual. '
+

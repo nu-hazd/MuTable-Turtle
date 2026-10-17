@@ -1,0 +1,74 @@
+=== Oct 17
+
+
+Reading from: link:https://www.nesdev.org/wiki/Before_the_basics#More_advanced_topics[NesDev, Before the Basics]
+
+Some switches store information for a short time; these are caleld *memory*.
+
+Other swtiches calculate things based on the output of other switches; these are called *logic*.
+
+A *CPU* reads machine code from a  from a *memory* and treats it as *instructions* to perform *arithmetic* and *logic* operations on other values in memory or perform *input* and *output*.
+
+Computer, Bit, Boolean logic, Binary number,
+
+An *arithmetic logic unit (ALU)* is a combinational digital circuit that performs *arithmetic* and *bitwise operations* on *integer binary numbers*. The inputs to an ALU's are the data to be operated on, called *operands*, and a code indicating the operation to be performed *opcode*; the ALU's output is the result of the performed operations. In many desgins, the ALU also has status inputs or outputs, or borth, which convey information about a *previous* operation or the *current* operation, respectively, between the ALU and external *status register*.
+
+Binary prefix, random-access memory (RAM), read only memory (ROM), Central processing unit (CPU),
+
+The *MOS Technology 6502* is an *8-bit* microprocessor that was designed by a small team lead by Chuck Pedle for MOS Technology and was launched in *September 1975*. It was a cheeper alternative. The NES uses this microprocessor.
+
+Computer program, programming language, machine code, assembly language, source code, object file
+
+*Parallel computing* is a type of computation in which many calculations of proceeses are carried out simultaneously. It has become the *dominant paradigm* in computer architecture, mainly in the form of *multi-core processors*.
+
+In *computer science* a *thread* of *execution* is the smallest sequence of programmed instructions that can be managed indipendently by a *scheduler*, which is typically part of the *operating system*. In many cases, a thread is a component of a *process*.
+
+*Input/Output (I/O)* communication between *computer* and the outside world, such as another computer, peripheral or human operator. *Inputs* are the *signals* or *data* recieved by the system and *outputs* are the signals or data sent from it.
+
+*Memory-mapped I/O (MMIO) and port-mapped I/O (PMIO)* are two complementary methods of performing *input/output* between the *CPU* and the *peripheral devices* in a *computer*. It uses the same *address space* to adress both *main memory* and *I/O devices*. The memory and *registers* of the I/O devices are mapped to (associated with) adrdress values, so a memory addrss may refer to either a portion of *physical RAM* or to memory and registers of the I/O device. Thus *CPU instructions* used to access the *memory* can also be used for accesing devices.
+
+A *serial port* is a *serial communication interface* through which information transfers in or out sequentially one *bit* at a time. 
+
+An *interrupt* is a request for the *processor* to interrupt *currently executing code* (when permitted), so that the event can be processed in a *timely* manner. If the request is *accepted*, the processor will susped its current activities, save its *state*, and execute a *function* called an *interrupt handler* to deal with the event. This interruption is often *temporary*, allowing the software to resume normal activities after the interrupt handler finishes, although the interrupt could instead indicate a *fatal error*.
+
+A *serial peripheral interface SPI* is a *de facto standard* for synchronous serial communication, used primarily in embedded systems for short distance wired communication between integrated circuits.
+
+*Direct memory access (DMA)* is a feature many computers systems that allow certain hardware subsystems to access *main system memory* independently of the *CPU*.
+
+In *computer graphics* and *digital photograpphy*, a *raster graphic*, *raster image*, or simply *raster* is a *digital image* made up of a rectangular grid of tiny colored (usually square) *pixels&. Unlike *vector graphics*, which use mathematical formulas to describe shapes and lines, raster images store the exact color of each pixel, making them ideal for *photographs* and *images* with complex colors and details. Raster images are characterized by their dimensions, *width* and *height* in pixels and *color depth* the number of *bits* per pixels. They can be displayed on *compuer displays*, printed on *paper* or viewed on other media.
+
+Pixel,
+
+A *raster scan* or *raster scanning*, is the rectangular patterns of image capture and reconstruction in television. By analogy, the term is used for *raster graphics*, the pattern of image sotrage and trasnmission used in most computer *bitmap* image systems.
+
+A *bitmap* graphic is an image formed from rows of different colored *pixels*. 
+
+A *planar* is the method of arranging *pixel* data into several *bitplanes* of *RAM*.
+
+*Progressive scanning* is a format of displaying, storing, or transmitting *moving images* in which all lines of each *frame* are drawn in sequence. 
+
+In a *raster scan* display, the *vertical blanking interval (VBI)*, also known as the *vertical interval* or *VBLANK* is the time between the end of the final visible line of a frame or field and the beggining of the first visible line of the next frame or field.
+
+*Text mode* is a computer display mode in which content is internally represented on a computer screen in terms of characters rather than individual pixels.
+
+*Text based user interfaces (TUI)* is a reetronym descriving a type of user interface common as an early form of human-computer interaction, before the advent of bitmapped displays and modeern coventional *graphical user interfaces*.
+
+A *sprite* is a *two-dimensional bitmap* that is integrated into a larger scene, most often in a 2D video game.
+
+Shell, Windows Command Prompt, batch file
+
+NES has: 
+* 2A03 CPU IC: based on MOS Technology 6502 8-bit
+** serial input for game controllers
+** audio output comprising four tone generators and a delta modulation playback device
+** 2 KiB of RAM used by the CPU
+* 2C02 PPU
+** tile-based background image
+** 64 sprites (individually moving objects)
+** 25 colors out of 53
+** 256x240 pixel progressive picture generator
+** NTSC color encoder
+* 2 KiB of RAM for used by the PPU
+* Cartridges have:
+** 16 KiB or more PRG ROM
+** 8 KiB or more CHR ROM used by the 
