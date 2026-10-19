@@ -45,3 +45,26 @@ I started reading the second entry of the table, Easy 6502, but got side tracked
 Binary number Addition/ subtraction/ Multiplication/ Division | Matehematical/ Arithmetic operations]
 
 I will ended today just before starting link:https://skilldrick.github.io/easy6502/#branching[branching].
+
+== October 18th, 2026
+
+I continued with the branching lesson, but got stuck in the exercise that asks me to use the carry flag. Since I actually want to know how to add numbers that exceed 256, I will watch:
+link:https://www.youtube.com/watch?v=dOg3H5rwzng[performing Addition in 6502 Assembly Language] 
+
+I was stumped, as I did not understand a word he was saying. I need to learn how to add and multiply numbers. I wil use GPT to tutor me.
+
+----
+I am currently reading https://skilldrick.github.io/easy6502/#branching
+
+But I am stuck in the exercise that asks me to use the carry flag.
+I wish to learn how to add and multiply numbers. 
+Teach me one step at a time, from the first basic concept I need to know, and provide exercises for each step.
+----
+
+What followed was a series of questions, beginning with basic addition and introduction to the BCC and BCS conditionals.
+
+I learned multiplation using hard-coded instructions.
+
+Learned the adddressing types. 
+
+Tomorrow I will learn how to enter a sub routine with the two operands saved in memory.
