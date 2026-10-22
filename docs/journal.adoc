@@ -68,3 +68,21 @@ I learned multiplation using hard-coded instructions.
 Learned the adddressing types. 
 
 Tomorrow I will learn how to enter a sub routine with the two operands saved in memory.
+
+== October 19th, 2026
+
+I spent some time being tutored by GPT, but I then returned to Easy6502, and continued its lessons. I somewhat smoothly reached the last section, which is building a snake game. I will take a deeper look at the entire code, as it will probably serve as a good basis of how to start.
+
+== October 20th, 2026
+
+Nothing related to the project was done this day.
+
+== October 21st, 2026
+
+Nothing related to the project was done this day.
+
+== October 22nd, 2026
+
+I need to pick up my slack. I must complete all entries from the 19th to 22nd.
+
+Watched link:https://www.youtube.com/watch?v=V5uWqdK92i0&list=LL&index=1[this video] about initializingf the project.
