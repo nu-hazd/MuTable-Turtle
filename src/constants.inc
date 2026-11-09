@@ -3,7 +3,8 @@ PPUMASK   = $2001
 PPUSTATUS = $2002
 PPUADDR   = $2006
 PPUDATA   = $2007
-
+OAMADDR   = $2003
+OAMDMA    = $4014
 ;stores an integer representing the current game state
 ; planned: 1 (start), 2 (playing), 3 (lose)
 game_state = $0000 

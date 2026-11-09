@@ -22,6 +22,10 @@
 vblankwait:
   BIT $2002
   BPL vblankwait
+  LDA #%10010000 ; turn on NMIs, sprite ise first pattern table
+  STA PPUCTRL
+  LDA #%00011110
+  STA PPUMASK
 vblankwait2:
   BIT $2002
   BPL vblankwait2
