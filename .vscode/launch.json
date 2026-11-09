@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run NES in Mesen",
+            "type": "PowerShell",
+            "request": "launch",
+            "script": "${workspaceFolder}/.vscode/run-mesen.ps1",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build NES ROM"
+        }
+    ]
+}
