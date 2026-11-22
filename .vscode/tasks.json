@@ -7,7 +7,7 @@
             "command": "${env:ComSpec}",
             "args": ["/d", "/c", "build.bat"],
             "options": {
-                "cwd": "${workspaceFolder}"
+                "cwd": "${workspaceFolder}/src"
             },
             "group": {
                 "kind": "build",
@@ -15,7 +15,7 @@
             },
             "problemMatcher": {
                 "owner": "ca65",
-                "fileLocation": ["relative", "${workspaceFolder}"],
+                "fileLocation": ["relative", "${workspaceFolder}/src"],
                 "pattern": {
                     "regexp": "^(.*?):(\\d+): (?:Fatal error|Error): (.*)$",
                     "file": 1,

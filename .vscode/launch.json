@@ -6,7 +6,7 @@
             "type": "PowerShell",
             "request": "launch",
             "script": "${workspaceFolder}/.vscode/run-mesen.ps1",
-            "cwd": "${workspaceFolder}",
+            "cwd": "${workspaceFolder}/src",
             "preLaunchTask": "Build NES ROM"
         }
     ]
