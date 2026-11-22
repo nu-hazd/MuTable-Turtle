@@ -1,41 +1,6 @@
 .include "constants.inc"
 .include "header.inc"
 
-.segment "RODATA"
-sprite_palettes:
-  .byte $0f, $00, $10, $30
-  .byte $0f, $00, $10, $30
-  .byte $0f, $00, $10, $30
-  .byte $0f, $0b, $1a, $21
-tile_palettes:
-  .byte $0f, $00, $10, $30
-  .byte $0f, $00, $10, $30
-  .byte $0f, $00, $10, $30
-  .byte $0f, $00, $10, $30
-sprites:
-  ; N, E, S
-  .byte $70, $09, %00000011, $70
-  .byte $70, $0a, $00, $78
-  .byte $70, $0b, $00, $80
-  ; .byte $80, $0e, $00, $70
-  ; .byte $80, $0f, $00, $78
-  ; .byte $80, $10, $00, $80
-  ; .byte $80, $0c, $00, $88
-tiles: 
-  ; stars
-  .byte $20, $4a, $2F 
-  .byte $20, $77, $2f
-  .byte $21, $03, $2f
-  ; letters
-  .byte $22, $4c, $11
-  .byte $22, $4d, $08
-  .byte $22, $4e, $16
-  .byte $22, $50, $0a
-  .byte $22, $51, $04
-  .byte $22, $52, $10
-  .byte $22, $53, $08
-  .byte $22, $54, $28
-  .byte $22, $54, $28
 .segment "CODE"
 .proc irq_handler
   RTI
@@ -46,139 +11,110 @@ tiles:
   STA OAMADDR
   LDA #$02
   STA OAMDMA
+	LDA #$00
+	STA $2005
+	STA $2005
   RTI
 .endproc
 
 .import reset_handler
 
-
-
-.proc write_palette
-  STA PPUSTATUS
-  LDA #$3f
-  STA PPUADDR
-  LDA #$00
-  STA PPUADDR
-  LDX #$00
-  load_tile_palettes:
-      LDA tile_palettes, X
-      STA PPUDATA
-      INX
-      CPX #$10
-      BNE load_tile_palettes
-  LDA #$3f
-  STA PPUADDR
-  LDA #$10
-  STA PPUADDR
-  LDX #$00
-  load_sprite_palettes:
-      LDA sprite_palettes, X
-      STA PPUDATA
-      INX
-      CPX #$10
-      BNE load_sprite_palettes
-  RTS
-.endproc
-
-
-.proc draw_tiles
-  LDX #$00
-  loop:
-      LDA PPUSTATUS
-      LDA tiles, X
-      STA PPUADDR
-      INX
-      LDA tiles, X
-      STA PPUADDR
-      INX
-      LDA tiles, X
-      STA PPUDATA
-      BIT PPUSTATUS  ; reset the shared write latch
-      LDA #$00
-      STA $2005      ; horizontal scroll = 0
-      STA $2005      ; vertical scroll = 0
-      INX    
-      CPX #$24
-      BNE loop
-  RTS
-.endproc
-.PROC draw_sprites
-  LDX #$00
-  loop: 
-      LDA sprites, X
-      STA $0200, X
-      INX
-      CPX #$0c
-      BNE loop
-  RTS
-.ENDPROC
-
-.proc next_random
-    LDA counter ; loads current value in seed to A
-    LSR A ; shifts all bits to the right 00000100 -> 00000010
-    BCC no_feedback
-    EOR #$B8 ; applied bitwise XOR
-
-no_feedback:
-    STA counter
-    RTS
-.endproc
-
-.proc random_1_to_12
-retry:
-    JSR next_random
-
-    AND #$0F
-    CMP #$0C
-    BCS retry
-
-    CLC
-    ADC #$01
-    RTS
-.endproc
-
-.proc start
-  LDA #$18
-  STA seed
-  JSR write_palette
-  JSR draw_sprites
-  JSR draw_tiles
-  RTS
-.endproc
-
 .export main
 .proc main
-  JSR start
-  loop:
-      INC counter
-      JSR match_state
-      JMP loop
-.endproc
+  ; write a palette
+  LDX PPUSTATUS
+  LDX #$3f
+  STX PPUADDR
+  LDX #$00
+  STX PPUADDR
+load_palettes:
+  LDA palettes,X
+  STA PPUDATA
+  INX
+  CPX #$20
+  BNE load_palettes
 
-.proc match_state
-  PHA
-  LDA game_state
-  CMP #$1 ; Start
-  BEQ begin
-  CMP #$2 ; Game
-  BEQ game
-  CMP #$3 ; Lose
-  BEQ lose
-  
-  begin:
-      JMP return
-  game:
-      JMP return
-  lose:
-       JMP return
-  
-  return:
-      PLA
-      RTS
+  ; write sprite data
+  LDX #$00
+load_sprites:
+  LDA sprites,X
+  STA $0200,X
+  INX
+  CPX #$10
+  BNE load_sprites
+; write nametables
+  LDA PPUSTATUS
+  LDA #$20
+  STA PPUADDR
+  LDA #$8E
+  STA PPUADDR
+
+	; big stars first
+	; LDA PPUSTATUS
+	; LDA #$20
+	; STA PPUADDR
+	; LDA #$6b
+	; STA PPUADDR
+	; LDX #$2f
+	; STX PPUDATA
+
+	
+
+	; finally, attribute table
+	LDA PPUSTATUS
+	LDA #$23
+	STA PPUADDR
+	LDA #$c2
+	STA PPUADDR
+	LDA #%01000000
+	STA PPUDATA
+
+	LDA PPUSTATUS
+	LDA #$23
+	STA PPUADDR
+	LDA #$e0
+	STA PPUADDR
+	LDA #%00001100
+	STA PPUDATA
+
+vblankwait:       ; wait for another vblank before continuing
+  BIT PPUSTATUS
+  BPL vblankwait
+
+  LDA #%10010000  ; turn on NMIs, sprites use first pattern table
+  STA PPUCTRL
+  LDA #%00011110  ; turn on screen
+  STA PPUMASK
+
+forever:
+  JMP forever
 .endproc
 
 .segment "VECTORS"
 .addr nmi_handler, reset_handler, irq_handler
 
-.segment "CHR"
-.incbin "chrs.chr"
+.segment "RODATA"
+palettes:
+.byte $21, $05, $18, $08
+.byte $21, $10, $00, $30
+.byte $21, $0c, $07, $13
+.byte $21, $19, $09, $29
+
+.byte $21, $2d, $10, $15
+.byte $21, $19, $09, $29
+.byte $21, $19, $09, $29
+.byte $21, $19, $09, $29
+
+sprites:
+.byte $70, $05, $00, $80
+.byte $70, $06, $00, $88
+.byte $78, $07, $00, $80
+.byte $78, $08, $00, $88
+
+background:
+; clouds
+.byte $00, $86, $30, $EB
+.byte 
+.segment "CHR" 
+.incbin "starfield.chr"
+

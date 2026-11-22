@@ -4,10 +4,6 @@
 .import main
 .export reset_handler
 .proc reset_handler
-  LDA #$00
-  STA counter
-  STA game_state
-  ; load default game state flags
   SEI
   CLD
   LDX #$40
@@ -22,10 +18,17 @@
 vblankwait:
   BIT $2002
   BPL vblankwait
-  LDA #%10010000 ; turn on NMIs, sprite ise first pattern table
-  STA PPUCTRL
-  LDA #%00011110
-  STA PPUMASK
+
+	LDX #$00
+	LDA #$FF
+clear_oam:
+	STA $0200,X ; set sprite y-positions off the screen
+	INX
+	INX
+	INX
+	INX
+	BNE clear_oam
+
 vblankwait2:
   BIT $2002
   BPL vblankwait2
