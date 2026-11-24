@@ -4,6 +4,7 @@
 .segment "ZEROPAGE"
   player_x: .res 1
   player_y: .res 1
+  scroll_x: .res 1
 .exportzp player_x, player_y
 
 .segment "CODE"
@@ -28,14 +29,15 @@
   LDA #$02
   STA OAMDMA
   
-  INC player_x
   JSR draw_player
 	
   ; reset scroll position
+  LDA scroll_x
+	STA $2005
   LDA #$00
 	STA $2005
-	STA $2005
-
+  INC scroll_x
+  INC scroll_x
   PLA
   TAY
   PLA
@@ -48,9 +50,11 @@
 
 .export main
 .proc main
-  LDA #$80
+  LDA #$00
+  STA scroll_x
+  LDA #$20
   STA player_x
-  LDA #$a0
+  LDA #196
   STA player_y
   ; write a palette
   LDX PPUSTATUS
@@ -65,21 +69,13 @@
       CPX #$20
       BNE load_palettes
 
-  ; write sprite data
-  ; LDX #$00
-  ; load_sprites:
-  ;     LDA sprites,X
-  ;     STA $0200,X
-  ;     INX
-  ;     CPX #$10
-  ;     BNE load_sprites
   JSR draw_background
 
 vblankwait:       ; wait for another vblank before continuing
   BIT PPUSTATUS
   BPL vblankwait
 
-  LDA #%10010000  ; turn on NMIs, sprites use first pattern table
+  LDA #%10001000 ; turn on NMIs, sprites use second pattern table
   STA PPUCTRL
   LDA #%00011110  ; turn on screen
   STA PPUMASK
@@ -93,25 +89,18 @@ forever:
 
 .segment "RODATA"
 palettes:
-.byte $21, $05, $18, $08
-.byte $21, $10, $00, $30
-.byte $21, $0c, $07, $13
-.byte $21, $19, $09, $29
+; background palette
+.byte $31, $2a, $0a, $16
+.byte $31, $2a, $0a, $16
+.byte $31, $2a, $0a, $16
+.byte $31, $2a, $0a, $16
+; sprite palettes
+.byte $31, $19, $27, $05
+.byte $31, $19, $0f, $39
+.byte $31, $19, $27, $39
+.byte $31, $19, $27, $39
 
-.byte $21, $2d, $10, $15
-.byte $21, $19, $09, $29
-.byte $21, $19, $09, $29
-.byte $21, $19, $09, $29
 
-sprites:
-.byte $70, $09, $00, $80
-.byte $70, $0a, $00, $88
-.byte $78, $0c, $00, $80
-.byte $78, $0b, $00, $88
-
-background:
-; clouds
-.byte $00, $86, $30, $EB
 .segment "CHR" 
-.incbin "starfield.chr"
+.incbin "CHR.chr"
 

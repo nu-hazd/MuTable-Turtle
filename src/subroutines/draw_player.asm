@@ -14,18 +14,19 @@
     PHA
 
     ; write player tile numbers
-    LDA #$09
+    LDA #$04
     STA $0201
-    LDA #$0a
+    LDA #$05
     STA $0205
-    LDA #$0c
+    LDA #$14
     STA $0209
-    LDA #$0b
+    LDA #$15
     STA $020d
     ; write player attribute use palette 0
     LDA #$00
     STA $0202
     STA $0206
+    LDA #%00000001
     STA $020a
     STA $020e
     ; store tile locations
