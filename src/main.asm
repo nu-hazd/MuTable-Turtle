@@ -4,7 +4,12 @@
 .segment "ZEROPAGE"
   player_x: .res 1
   player_y: .res 1
+.exportzp player_x, player_y
+
 .segment "CODE"
+.import reset_handler
+.import draw_background
+.import draw_player
 
 
 .proc irq_handler
@@ -17,13 +22,20 @@
   PHA
   TYA
   PHA
+  
   LDA #$00
   STA OAMADDR
   LDA #$02
   STA OAMDMA
-	LDA #$00
+  
+  INC player_x
+  JSR draw_player
+	
+  ; reset scroll position
+  LDA #$00
 	STA $2005
 	STA $2005
+
   PLA
   TAY
   PLA
@@ -32,9 +44,7 @@
   RTI
 .endproc
 
-.import reset_handler
 
-.import draw_background
 
 .export main
 .proc main
@@ -56,13 +66,13 @@
       BNE load_palettes
 
   ; write sprite data
-  LDX #$00
-  load_sprites:
-      LDA sprites,X
-      STA $0200,X
-      INX
-      CPX #$10
-      BNE load_sprites
+  ; LDX #$00
+  ; load_sprites:
+  ;     LDA sprites,X
+  ;     STA $0200,X
+  ;     INX
+  ;     CPX #$10
+  ;     BNE load_sprites
   JSR draw_background
 
 vblankwait:       ; wait for another vblank before continuing
