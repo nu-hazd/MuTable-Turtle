@@ -1,10 +1,3 @@
-.include "constants.inc"
-
-.segment "ZEROPAGE"
-.importzp player_x, player_y
-
-.segment "CODE"
-.export draw_player
 .proc draw_player
     PHP
     PHA

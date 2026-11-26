@@ -12,9 +12,9 @@
 .exportzp player_x, player_y
 
 .segment "CODE"
+.include "draw_player.inc"
+.include "draw_initial_background.inc"
 .import reset_handler
-.import draw_background
-.import draw_player
 
 
 .proc irq_handler
@@ -147,7 +147,7 @@
       CPX #$20
       BNE load_palettes
 
-  JSR draw_background
+  JSR draw_initial_background
 
 vblankwait:       ; wait for another vblank before continuing
   BIT PPUSTATUS
@@ -168,10 +168,10 @@ forever:
 .segment "RODATA"
 palettes:
 ; background palette
-.byte $31, $2a, $0a, $16
-.byte $31, $2a, $0a, $16
-.byte $31, $2a, $0a, $16
-.byte $31, $2a, $0a, $16
+.byte $31, $1a, $2a, $16
+.byte $31, $1a, $2a, $16
+.byte $31, $1a, $2a, $16
+.byte $31, $1a, $2a, $16
 ; sprite palettes
 .byte $31, $19, $27, $05
 .byte $31, $19, $0f, $39
@@ -181,4 +181,3 @@ palettes:
 
 .segment "CHR" 
 .incbin "CHR.chr"
-
