@@ -19,7 +19,7 @@
       ASL A                ; Offset 0,4,8,12 becomes 0,8,16,24
       STA $0213,X          ; X coordinate
       
-      INY                  ; Next tile
+      INY                  ; Next tile 
       
       INX                  ; Next four-byte sprite entry
       INX
