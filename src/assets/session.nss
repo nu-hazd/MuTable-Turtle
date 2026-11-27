@@ -3,8 +3,8 @@ NSTssTXT
 BtnTiles=1
 BtnChecker=0
 BtnSelTiles=0
-BtnChrBank1=1
-BtnChrBank2=0
+BtnChrBank1=0
+BtnChrBank2=1
 BtnChrBank3=0
 BtnChrBank4=0
 BtnGridAll=1
@@ -58,10 +58,10 @@ VarBankActive_msprBuffer=0
 VarPalBank_mapBuffer=0
 VarPalBank_msprBuffer=0
 VarTileViewTagBuf=0
-VarBgPalCur=2
-VarPalActive=1
-VarTileActive=6
-VarBankActive=0
+VarBgPalCur=1
+VarPalActive=2
+VarTileActive=82
+VarBankActive=4096
 VarPPUMask=0
 VarPPUMaskSet0=0
 VarPPUMaskSet1=0
@@ -86,10 +86,10 @@ VarNameSelectionT=-1
 VarNameSelectionB=0
 VarNameCopyW=-1
 VarNameCopyH=-1
-VarCHRSelectionL=6
-VarCHRSelectionR=7
-VarCHRSelectionT=0
-VarCHRSelectionB=1
+VarCHRSelectionL=2
+VarCHRSelectionR=4
+VarCHRSelectionT=5
+VarCHRSelectionB=7
 VarCHRCopyW=-1
 VarCHRCopyH=-1
 VarCHRCopyRect=1
@@ -114,7 +114,7 @@ VarMetatileSets_8x8=2
 VarUndo_metatileSets_8x8=2
 VarCheckpoint_metatileSets_8x8=2
 VarUndo_checkpoint_metatileSets_8x8=2
-VarCustomScanlineWarningCyan=2
+VarCustomScanlineWarningCyan=1
 VarBrushPresetIndex=0
 VarOAMtextWarnLoX=-64
 VarOAMtextWarnLoY=-64
@@ -175,7 +175,7 @@ RadioAutoexport_UseSubDir_NEXXT=0
 CheckAutoexport_MetatileAsBMP=0
 
 
-VarCHRSelected=00[6]0100[f9]
+VarCHRSelected=00[52]0100[ad]
 
 
 Palette=31192739311a2a1631051627310b1a290f1c21320f1122330f1223340f1324350f1324360f1526370f1627370f1928380f1829380f1b2a390f1b2b3c0f1c2c3b
@@ -184,10 +184,10 @@ Palette=31192739311a2a1631051627310b1a290f1c21320f1122330f1223340f1324350f132436
 PalUndo=31192739311a2a1631051627310b1a290f1c21320f1122330f1223340f1324350f1324360f1526370f1627370f1928380f1829380f1b2a390f1b2b3c0f1c2c3b
 
 
-CHRMain=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[fd3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[e3]1f3f37070f0c1c[2]03[3]0100[4]f0f8d8c0e07038[2]80[3]00[2ea5]
+CHRMain=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[fd3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[8]81422418[2]24428100[8]804020100804020100[8]010204081020408000[48]1f3f37070f0c1c[2]03[3]0100[4]f0f8d8c0e07038[2]80[3]00[85]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[68]1f3f30[2]383e373100[8]fcfe06[5]8600[8]0103[2]07[2]01[3]00[8]80[8]00[8]1f3f60[2]00[2]010300[8]f0fc1c[2]3cf8e08000[9]3f[3]00[3]0700[9]fe[3]7e3e[2]fe00[9]30[5]3f[2]00[9]60[5]fc[2]00[9]3f[2]30[4]3f00[9]fc[2]00[4]e000[9]3f[2]30[5]00[9]c0[3]00[d]7f[2]00[e]fe[2]060c18306000[8]30[6]3f1f00[8]c6663e1e06[2]fefc00[8]01[6]3f[2]00[8]80[6]fc[2]00[8]070e1c3870[2]7f[2]00[e]fc[2]00[8]07[2]00[3]3f[3]00[8]fe[2]7e[3]fe[3]00[18]60[8]00[8]1f00[5]3f[2]00[8]f0180c[3]1cf8f000[8]303f[2]30[3]3f[2]00[9]fc[2]0c[3]fc[2]00[9]0103060c18302000[8]c08000[f]3f[2]30[4]3f00[9]fc[2]0c[4]fc00[8]3f[2]30[5]3f00[8]fc[2]0c[5]fc00[c8]3f30[5]3f[2]00[8]fc0c[5]fc[2]00[8]1f00[f]fc0c[7]00[29c8]
 
 
-CHRUndo=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[fd3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[e3]1f3f37070f0c1c[2]03[3]0100[4]f0f8d8c0e07038[2]80[3]00[2ea5]
+CHRUndo=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[fd3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[8]81422418[2]24428100[8]804020100804020100[8]010204081020408000[48]1f3f37070f0c1c[2]03[3]0100[4]f0f8d8c0e07038[2]80[3]00[85]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[68]1f3f30[2]383e373100[8]fcfe06[5]8600[8]0103[2]07[2]01[3]00[8]80[8]00[8]1f3f60[2]00[2]010300[8]f0fc1c[2]3cf8e08000[9]3f[3]00[3]0700[9]fe[3]7e3e[2]fe00[9]30[5]3f[2]00[9]60[5]fc[2]00[9]3f[2]30[4]3f00[9]fc[2]00[4]e000[9]3f[2]30[5]00[9]c0[3]00[d]7f[2]00[e]fe[2]060c18306000[8]30[6]3f1f00[8]c6663e1e06[2]fefc00[8]01[6]3f[2]00[8]80[6]fc[2]00[8]070e1c3870[2]7f[2]00[e]fc[2]00[8]07[2]00[3]3f[3]00[8]fe[2]7e[3]fe[3]00[18]60[8]00[8]1f00[5]3f[2]00[8]f0180c[3]1cf8f000[8]303f[2]30[3]3f[2]00[9]fc[2]0c[3]fc[2]00[9]0103060c18302000[8]c08000[f]3f[2]30[4]3f00[9]fc[2]0c[4]fc00[9]3f30[5]3f00[9]fc0c[5]fc00[c8]3f30[5]3f[2]00[8]fc0c[5]fc[2]00[8]1f00[f]fc0c[7]00[29c8]
 
 
 CHRCopy=00[4000]
@@ -199,7 +199,7 @@ NameTable=00[340]01[4]0501[b]0601[c]0601[2]03[60]
 NameCopy=00[3c0]
 
 
-NameUndo=00[340]01[4]0501[b]0601[f]03[60]
+NameUndo=00[340]01[4]0501[b]0601[c]0601[2]03[60]
 
 
 AttrTable=00[30]50[8]05[8]
@@ -357,14 +357,14 @@ MetatileSet_8x8_props=00[2000]
 MetatileSet_8x8_propsUndo=00[2000]
 
 
-MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_8x8=Unlabeled,Unlabeled
-MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+MetatileSetLabels_8x8=Unlabeled,Unlabeled
+MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
 CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
@@ -384,7 +384,7 @@ Checkpoint_int32_metaSprites_setUndo=-1[100]
 
 Checkpoint_int32_metaSprites_setB=-1[100]
 
-Checkpoint_int32_metaSprites_setBUndo=-1[100]
+Checkpoint_int32_metaSprites_setBUndo=-1[64],32,-1[9b]
 
 
 32_NTSC_MsprDuration=00000006[100]
@@ -555,18 +555,18 @@ Checkpoint_MetatileSet_8x8_props=00[2000]
 Checkpoint_MetatileSet_8x8_propsUndo=00[2000]
 
 
-Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
 
 Checkpoint_32_NTSC_MsprDuration=00000006[100]
@@ -659,14 +659,14 @@ Switch tile 4 ID=251
 
 Switch tile targets:
 ---------------------------------------------------------
-Switch tile 1 target=4096
-Switch tile 2 target=0
-Switch tile 3 target=12288
-Switch tile 4 target=8192
+Switch tile 1 target=0
+Switch tile 2 target=4096
+Switch tile 3 target=8192
+Switch tile 4 target=12288
 
 Switch tile checkboxes:
 ---------------------------------------------------------
 Switch tile 1 checkbox=1
 Switch tile 2 checkbox=1
-Switch tile 3 checkbox=0
-Switch tile 4 checkbox=0
+Switch tile 3 checkbox=1
+Switch tile 4 checkbox=1

@@ -9,11 +9,13 @@
   velocity: .res 1
   input: .res 1
   scroll_x: .res 1
+  ignore: .res 1
 .exportzp player_x, player_y
 
 .segment "CODE"
 .include "draw_player.inc"
 .include "draw_initial_background.inc"
+.include "multiplication.inc"
 .import reset_handler
 
 
@@ -106,7 +108,23 @@
       INC scroll_x
       INC scroll_x
 
+  LDA input
+  AND #BTN_DOWN
+  BEQ continue
+  LDA ignore
+  CMP #$00
+  BNE continue
+  JSR generate_random_next
+  LDA #$20
+  STA ignore
 
+  continue:
+  LDA ignore
+  CMP #$00
+  BEQ continue2
+  DEC ignore
+
+  continue2:
   PLA
   TAY
   PLA
@@ -123,6 +141,9 @@
   STA velocity
   STA scroll_x
  
+  LDA #%00001010 
+  STA seed
+
   LDA #$20
   STA player_x
   LDA #196
@@ -159,6 +180,7 @@ vblankwait:       ; wait for another vblank before continuing
   STA PPUMASK
 
 forever:
+  INC counter
   JMP forever
 .endproc
 
