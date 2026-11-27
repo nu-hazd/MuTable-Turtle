@@ -1,3 +1,7 @@
+n_of_x = 8
+n_of_y = 8
+
+
 .segment "ZEROPAGE"
 
 counter: .res 1 ; used as the initial number for rnging
@@ -27,7 +31,7 @@ correct_answer: .res 1 ; store which answer is the correct one
 ; check number is != 0 and <= 12
 
 .segment "CODE"
-    
+
 ; two random numbers in A
 ; 0000 -> number one in high byte
 ; 0000 -> number two in low byte
@@ -65,10 +69,38 @@ correct_answer: .res 1 ; store which answer is the correct one
     RTS
 .endproc
 
-.proc update_next_multiplication
-    
-.endproc
+; letter attribute data begins at $0210
+.proc buffer_next_letters
+    LDX #$00             ; OAM buffer offset: 0, 4, 8, 12
+    LDY #$06             ; Tile numbers: $06, $07, $08, $09
 
-.proc draw_next_multiplication
-    
+next_letter:
+    LDA #n_of_y
+    STA $0210,X          ; Y coordinate
+
+    TYA
+    STA $0211,X          ; Tile number
+
+    LDA #$02
+    STA $0212,X          ; Sprite palette 3
+
+    TXA
+    ASL A                ; Offset 0,4,8,12 becomes 0,8,16,24
+    CLC
+    ADC #n_of_x          ; Add starting screen X coordinate
+    STA $0213,X          ; X coordinate
+
+    INY                  ; Next tile
+
+    INX                  ; Next four-byte sprite entry
+    INX
+    INX
+    INX
+    CPX #$10
+    BNE next_letter
+
+    RTS
+.endproc
+.proc buffer_next_multiplication
+    ; store in OAM
 .endproc

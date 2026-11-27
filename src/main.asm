@@ -50,11 +50,11 @@
   TYA
   PHA
   
-  ; LDA #$00
-  ; STA OAMADDR
-  ; LDA #$02
-  ; STA OAMDMA
-  ; JSR draw_player
+  LDA #$00
+  STA OAMADDR
+  LDA #$02
+  STA OAMDMA
+
   JSR get_input
   
 
@@ -96,12 +96,8 @@
   scroll_screen:
       JSR draw_player     ; Update sprite data from player_x/player_y
       
-      LDA #$00
-      STA OAMADDR
-      LDA #$02
-
-      STA OAMDMA          ; Send the updated sprite data to the PPU
       LDA scroll_x
+     
       STA PPUSCROLL
       LDA #$00
       STA PPUSCROLL
@@ -169,7 +165,7 @@
       BNE load_palettes
 
   JSR draw_initial_background
-
+  JSR buffer_next_letters
 vblankwait:       ; wait for another vblank before continuing
   BIT PPUSTATUS
   BPL vblankwait
@@ -197,7 +193,7 @@ palettes:
 ; sprite palettes
 .byte $31, $19, $27, $05
 .byte $31, $19, $0f, $39
-.byte $31, $19, $27, $39
+.byte $31, $3f, $3f, $3f
 .byte $31, $19, $27, $39
 
 
