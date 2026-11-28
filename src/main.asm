@@ -34,6 +34,7 @@
   STA score
   JSR generate_random_next
   JSR draw_next_multiplication
+  JSR draw_current_multiplication
   n:
   JSR get_input   ; get user input
   JSR update_player   ; update player

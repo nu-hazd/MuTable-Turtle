@@ -93,6 +93,145 @@
     RTS
 .endproc
 
+; Each digit uses four sprites. Its top-left tile is $30 + digit * 2.
+; The four tiles are [i][i+1][i+$20][i+$21].
+; operands oam begins at $0240
+.proc setup_current_operands
+    LDX #$00
+    ; use RODATA values, idk why I didnt do this for the next operands :(
+    loop:
+        LDA current_multiplication_data, X
+        STA $0240, X ; y coord
+        INX
+        CPX #$54
+        BNE loop
+    ; draw multiplication line
+    LDA #$0a ;y 
+    STA $0230
+    LDA #$0D ; Tile
+    STA $0231
+    LDA #$00000010 ; palette
+    STA $0232
+    LDA #$0a ; x
+    STA $0233
+    RTS
+.endproc
+
+
+.proc draw_current_multiplication
+draw_operand_a:
+        ; load operand a, determine if it is smaller or equal to 9
+        LDA current_question_operand_a
+        CMP #$09
+        BEQ op_a_leq_nine ; equal
+        BCC op_a_leq_nine ; smaller
+        
+
+        op_a_gt_nine:
+            SEC
+            SBC #$0a
+            CLC
+            ; second digit to reg A
+            ASL A ; each large digit starts two tiles after the previous one
+            CLC
+            ADC #$30 ; top-left tile for this digit
+            STA $0251 ; top left
+            ADC #$01
+            STA $0255 ; top right
+            ADC #$1f
+            STA $0259
+            ADC #$01
+            STA $025d            
+            
+            LDA #$32 ; number 1 in first digit
+            STA $0241 ; top left
+            ADC #$01
+            STA $0245 ; top right
+            ADC #$1f
+            STA $0249
+            ADC #$01
+            STA $024d      
+
+            JMP draw_operand_b
+        
+        op_a_leq_nine:
+            ; set second digit to A
+            ASL A ; digit * 2
+            CLC
+            ADC #$30 ; top-left tile for this digit
+            STA $0251 ; top left
+            ADC #$01
+            STA $0255 ; top right
+            ADC #$1f
+            STA $0259
+            ADC #$01
+            STA $025d            
+            CLC
+            LDA #$30 ; set first digit  to zero
+            STA $0241 ; top left
+            ADC #$01
+            STA $0245 ; top right
+            ADC #$1f
+            STA $0249
+            ADC #$01
+            STA $024d 
+    draw_operand_b:
+        ; load operand b, determine if it is smaller or equal to 9
+        LDA current_question_operand_b
+        CMP #$09
+        BEQ op_b_leq_nine ; equal
+        BCC op_b_leq_nine ; smaller
+        op_b_gt_nine:
+            SEC
+            SBC #$0a
+            CLC
+            ; set digit 1 to reg A
+            ASL A ; each large digit starts two tiles after the previous one
+            CLC
+            ADC #$30 ; top-left tile for this digit
+            STA $0271 ; top left
+            ADC #$01
+            STA $0275 ; top right
+            ADC #$1f
+            STA $0279
+            ADC #$01
+            STA $027d            
+            
+            LDA #$32 ; number 1 in digit 0
+            STA $0261 ; top left
+            ADC #$01
+            STA $0265 ; top right
+            ADC #$1f
+            STA $0269
+            ADC #$01
+            STA $026d      
+
+            RTS
+        
+        op_b_leq_nine:
+            ; set digit 1 to 0
+            LDA #$30 ; leading zero
+            CLC
+            STA $0261 ; top left
+            ADC #$01
+            STA $0265 ; top right
+            ADC #$1f
+            STA $0269
+            ADC #$01
+            STA $026d            
+            LDA current_question_operand_b
+            ASL A ; digit * 2
+            CLC
+            ADC #$30 ; units digit
+            STA $0271 ; top left
+            ADC #$01
+            STA $0275 ; top right
+            ADC #$1f
+            STA $0279
+            ADC #$01
+            STA $027d 
+    RTS
+.endproc
 
 .proc draw_next_multiplication
     draw_operand_a:

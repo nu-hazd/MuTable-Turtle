@@ -94,7 +94,6 @@
     ADC gravity
     STA velocity
     
-    ; player on ground bit 1, button pressed bit 0
     LDA player_y
     CMP #ground_level
     BNE apply_velocity

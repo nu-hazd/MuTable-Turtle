@@ -67,6 +67,7 @@ initial_scroll_speed = 2
         BNE load_palettes
     JSR draw_initial_background
     JSR setup_next_operands
+    JSR setup_current_operands
     JSR draw_next_letters
     vblankwait:       ; wait for another vblank before continuing
         BIT PPUSTATUS
