@@ -1,11 +1,15 @@
-.proc draw_player
-    PHP
-    PHA
-    TXA
-    PHA
-    TYA
-    PHA
-
+.proc init_player
+    ; set player coords
+    LDA #$20
+    STA player_x
+    LDA #196
+    STA player_y
+    ; -12 pxs per frame in twos complement
+    LDA #$F3 
+    STA jump_strength
+    ; gravity value
+    LDA #$01 
+    STA gravity
     ; write player tile numbers
     LDA #$04
     STA $0201
@@ -22,43 +26,6 @@
     LDA #%00000001
     STA $020a
     STA $020e
-    ; store tile locations
-    ; top left tile
-    LDA player_y
-    STA $0200 
-    LDA player_x
-    STA $0203
-    ; top right
-    LDA player_y
-    STA $0204
-    LDA player_x
-    CLC
-    ADC #$08
-    STA $0207
-    ; bottom left
-    LDA player_y
-    CLC
-    ADC #$08
-    STA $0208
-    LDA player_x
-    STA $020b
-    ; bottom right
-    LDA player_y
-    CLC
-    ADC #$08
-    STA $020c
-    LDA player_x
-    CLC
-    ADC #$08
-    STA $020f
-
-    PLA
-    TAY
-    PLA
-    TAX
-    PLA
-    PLP
-    
     RTS
 .endproc
 
@@ -117,7 +84,36 @@
     STA player_y
     LDA #$00
     STA velocity
-
+    
     return:
+        ; store tile locations
+        ; top left tile
+        LDA player_y
+        STA $0200 
+        LDA player_x
+        STA $0203
+        ; top right
+        LDA player_y
+        STA $0204
+        LDA player_x
+        CLC
+        ADC #$08
+        STA $0207
+        ; bottom left
+        LDA player_y
+        CLC
+        ADC #$08
+        STA $0208
+        LDA player_x
+        STA $020b
+        ; bottom right
+        LDA player_y
+        CLC
+        ADC #$08
+        STA $020c
+        LDA player_x
+        CLC
+        ADC #$08
+        STA $020f
         RTS
 .endproc

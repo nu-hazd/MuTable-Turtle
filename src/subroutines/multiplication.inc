@@ -1,3 +1,14 @@
+.proc initialize_multiplication_game
+    JSR setup_next_operands
+    JSR setup_current_operands
+    JSR generate_random_next
+    JSR generate_random_next
+    JSR draw_current_multiplication
+    JSR draw_next_multiplication
+    JSR draw_next_letters
+    RTS
+.endproc
+
 ; how to RNG for noobs, thanks @NesHacker
 ; linear-feedback shift register method
 ; initial number is a cycling counter 8-bit memory address, in this case it is counter
@@ -6,7 +17,6 @@
 ; if the dropped bit is a 0 perform the XOR
 ; XOR (EOR) with the current number and seed
 ; check number is != 0 and <= 12
-
 
 .proc generate_random_number_8_bit ; returns number a number in the interval [1, 12] in accumulator
     INC counter

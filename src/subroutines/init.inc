@@ -38,18 +38,9 @@ initial_scroll_speed = 2
     LDA #$00
     STA velocity
     STA scroll_position
-    
-    ; set initial player coords
-    LDA #$20
-    STA player_x
-    LDA #196
-    STA player_y
-    
-    LDA #$F3 ; -16 pxs per frame in twos complement
-    STA jump_strength
-    
-    LDA #$01 ; gravity value
-    STA gravity
+    STA enemy_status
+
+
     LDA #initial_scroll_speed
     STA scroll_speed
     
@@ -66,9 +57,9 @@ initial_scroll_speed = 2
         CPX #$20
         BNE load_palettes
     JSR draw_initial_background
-    JSR setup_next_operands
-    JSR setup_current_operands
-    JSR draw_next_letters
+    JSR initialize_multiplication_game
+    JSR init_player
+    JSR temp_init_enemies
     vblankwait:       ; wait for another vblank before continuing
         BIT PPUSTATUS
         BPL vblankwait

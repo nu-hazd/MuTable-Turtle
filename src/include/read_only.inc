@@ -1,15 +1,15 @@
 .segment "RODATA"
 palettes:
 ; background palette
-.byte $31, $1a, $2a, $16
-.byte $31, $1a, $2a, $16
-.byte $31, $1a, $2a, $16
-.byte $31, $1a, $2a, $16
+.byte $03, $1a, $2a, $06
+.byte $03, $1a, $2a, $06
+.byte $03, $1a, $2a, $06
+.byte $03, $1a, $2a, $06
 ; sprite palettes
-.byte $31, $19, $27, $39
-.byte $31, $19, $0f, $39
-.byte $31, $0f, $0f, $0f
-.byte $31, $19, $27, $39
+.byte $03, $19, $27, $39
+.byte $03, $19, $0f, $39
+.byte $03, $0f, $2d, $18
+.byte $03, $19, $27, $39
 ; current operants, operator and division line
 current_multiplication_data:
 ; initialize all operands to 0
