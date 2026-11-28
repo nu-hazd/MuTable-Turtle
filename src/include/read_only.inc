@@ -8,5 +8,5 @@ palettes:
 ; sprite palettes
 .byte $31, $19, $27, $39
 .byte $31, $19, $0f, $39
-.byte $31, $3f, $3f, $3f
+.byte $31, $0f, $0f, $0f
 .byte $31, $19, $27, $39

@@ -26,6 +26,15 @@
   STA OAMADDR
   LDA #$02
   STA OAMDMA
+  INC score
+  LDA score
+  CMP #$40
+  BCC n
+  LDA #$00
+  STA score
+  JSR generate_random_next
+  JSR draw_next_multiplication
+  n:
   JSR get_input   ; get user input
   JSR update_player   ; update player
   JSR draw_player    ; draw player
@@ -39,9 +48,8 @@
   ; set y scroll to 0
   LDA #$00
   STA PPUSCROLL
-
   
-
+ 
   ; restore registers
   PLA
   TAY
