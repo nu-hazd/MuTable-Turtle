@@ -82,16 +82,51 @@ enemy_data:
         AND #%00000011 ; get current enemy status
         CMP #%11 ; if current is 3...
         BNE return
+        LDA enemy_status
         AND #%11111100 ; ...reset to current 0
         STA enemy_status
     return:
         RTS
 .endproc
 
+; check only the position of the nearest enemy
+; this value is held by the bits [1:0] of enemy_status
 .proc check_collision
+    LDA enemy_status
+    AND #%00000011 ; mask current enemy index
+    TAX
+    LDA enemy_pos_x, X
+    TAX ; store enemy x coordinate
+    
+    LDY #186 ; small guy up-most pixel
+    LDA enemy_status 
+    AND #%00000100 ; mask enemy type
+    CMP #%00000100    
+    BNE check_horizontal_range  
+    LDY #180 ; big guy upmost-pixel
+    
+    check_horizontal_range:
+        ; player is colliding horizontally when $20 <= enemy_pos <= 2f
+        CPX #$20
+        BCC did_not_collide ; equal to $19
+        CPX #$30
+        BCS did_not_collide ; less than $19
+
+    check_vertical_range:
+        ; the player low-most y coordinate must be less or equal than Y
+        ; ldy max_y 176
+        CPY player_y ; if player Y is lower 
+        BEQ collided
+        BCC collided
+    did_not_collide:
+        RTS
+    collided:
+        JSR lose
     RTS
 .endproc
+
 .proc lose
-    LDA #$00
-    STA PPUCTRL
+    LDA #$ff
+    STA test_lose
+    RTS
 .endproc

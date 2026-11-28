@@ -1,8 +1,8 @@
 .proc init_player
     ; set player coords
-    LDA #$20
+    LDA #initial_player_x
     STA player_x
-    LDA #196
+    LDA #initial_player_y
     STA player_y
     ; -12 pxs per frame in twos complement
     LDA #$F3 

@@ -1,45 +1,13 @@
 .include "draw_initial_background.inc"
 
 
-.proc draw_next_letters
-  LDX #$00             ; OAM buffer offset: 0, 4, 8, 12
-  LDY #$06             ; Tile numbers: $06, $07, $08, $09
-  
-  next_letter:
-      LDA #$0
-      STA $0210,X          ; Y coordinate
-      
-      TYA
-      STA $0211,X          ; Tile number
-      
-      LDA #$02
-      STA $0212,X          ; Sprite palette 3
-      
-      TXA
-      ASL A                ; Offset 0,4,8,12 becomes 0,8,16,24
-      STA $0213,X          ; X coordinate
-      
-      INY                  ; Next tile 
-      
-      INX                  ; Next four-byte sprite entry
-      INX
-      INX
-      INX
-      CPX #$10 ; until decimal 16, N E X T
-      BNE next_letter
-  
-  RTS
-.endproc
-
-initial_scroll_speed = 2
-
 .proc init
     ; initialize velocity and scroll coordinate to 0
     LDA #$00
     STA velocity
     STA scroll_position
     STA enemy_status
-
+    STA test_lose
 
     LDA #initial_scroll_speed
     STA scroll_speed

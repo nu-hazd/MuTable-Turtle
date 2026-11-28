@@ -28,5 +28,5 @@
     
     ; store enemy horizontal positions in zero page to avoid reading OAM
     enemy_pos_x: .res 3
-
+    test_lose: .res 1
 .exportzp player_x, player_y
