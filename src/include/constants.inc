@@ -20,4 +20,4 @@ BTN_A = %10000000
 
 initial_scroll_speed = 2
 initial_player_x = 32
-initial_player_y = 192
+initial_player_y = 179

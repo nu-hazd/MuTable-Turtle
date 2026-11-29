@@ -1,5 +1,5 @@
 .proc tick_game
-    
+
     JSR get_input
     JSR update_player     
     JSR update_enemies
@@ -73,7 +73,6 @@ enemy_data:
     CMP #$20
     BEQ change_current
     BCC change_current
-   
     JMP return
     
     change_current:
@@ -95,26 +94,29 @@ enemy_data:
     LDA enemy_status
     AND #%00000011 ; mask current enemy index
     TAX
+    ASL A
+    ASL A
+    ASL A
+    TAY
     LDA enemy_pos_x, X
     TAX ; store enemy x coordinate
     
-    LDY #186 ; small guy up-most pixel
-    LDA enemy_status 
-    AND #%00000100 ; mask enemy type
-    CMP #%00000100    
-    BNE check_horizontal_range  
-    LDY #180 ; big guy upmost-pixel
-    
-    check_horizontal_range:
-        ; player is colliding horizontally when $20 <= enemy_pos <= 2f
+    ; check_horizontal_range:
+        ; player is colliding horizontally when $25 <= enemy_pos <= 2f
         CPX #$20
         BCC did_not_collide ; equal to $19
-        CPX #$30
+        CPX #$2a
         BCS did_not_collide ; less than $19
 
-    check_vertical_range:
+    ; check_vertical_range:
+        LDA $0299, Y ; get tile number
+        LDY #186 ; small guy up-most pixel by defult
+        CMP #$76 ; check if A contains tile number 66 
+        BNE check
+        LDY #180 ; big guy upmost-pixel
         ; the player low-most y coordinate must be less or equal than Y
         ; ldy max_y 176
+        check:
         CPY player_y ; if player Y is lower 
         BEQ collided
         BCC collided

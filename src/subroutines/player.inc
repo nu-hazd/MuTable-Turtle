@@ -4,11 +4,11 @@
     STA player_x
     LDA #initial_player_y
     STA player_y
-    ; -12 pxs per frame in twos complement
-    LDA #$F3 
+    ; -08 pxs per frame in twos complement
+    LDA #$F6 
     STA jump_strength
     ; gravity value
-    LDA #$01 
+    LDA #$00 
     STA gravity
     ; write player tile numbers
     LDA #$04

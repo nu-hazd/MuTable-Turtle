@@ -1,4 +1,5 @@
 .proc initialize_multiplication_game
+    JSR setup_mult_table
     JSR setup_next_operands
     JSR setup_current_operands
     JSR generate_random_next
@@ -9,9 +10,20 @@
     RTS
 .endproc
 
+.proc setup_mult_table
+    LDX #$00
+    loop:
+        LDA mult_table, X
+        STA lookup_table, X
+        INX
+        CPX #144
+        BNE loop 
+    RTS
+.endproc
+
 .proc draw_next_letters
-  LDX #$00             ; OAM buffer offset: 0, 4, 8, 12
-  LDY #$06             ; Tile numbers: $06, $07, $08, $09
+    LDX #$00             ; OAM buffer offset: 0, 4, 8, 12
+    LDY #$06             ; Tile numbers: $06, $07, $08, $09
   
   next_letter:
       LDA #$0
@@ -35,7 +47,6 @@
       INX
       CPX #$10 ; until decimal 16, N E X T
       BNE next_letter
-  
   RTS
 .endproc
 
@@ -73,6 +84,7 @@
     STA current_question_operand_a
     LDA next_question_operand_b
     STA current_question_operand_b
+
     ; generate new next
     JSR generate_random_number_8_bit
     STA next_question_operand_a
@@ -145,15 +157,13 @@
         INX
         CPX #$54
         BNE loop
-    ; draw multiplication line
-    LDA #$0a ;y 
-    STA $0230
-    LDA #$0D ; Tile
-    STA $0231
-    LDA #$00000010 ; palette
-    STA $0232
-    LDA #$0a ; x
-    STA $0233
+    LDX #$00
+    loop_2:
+        LDA options, X
+        STA $02ac, X
+        INX
+        CPX #$20
+        BNE loop_2 
     RTS
 .endproc
 

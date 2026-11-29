@@ -22,11 +22,12 @@
     ; enemy variables
     
     ; bits [7:5] correspond to enemy0, enemy1, enemy2 on screen respectively. 
-    ; bit 2 determines if the enemy is tall 1 or short 0 
     ; bits [1:0] correspond to which enemy is closest to the player, active
     enemy_status: .res 1  
     
     ; store enemy horizontal positions in zero page to avoid reading OAM
     enemy_pos_x: .res 3
     test_lose: .res 1
+    
+    lookup_table: .res 144
 .exportzp player_x, player_y
