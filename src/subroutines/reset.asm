@@ -35,9 +35,5 @@ clear_oam:
 vblankwait2:
   BIT $2002
   BPL vblankwait2
-  LDA #$80
-  STA player_x
-  LDA #$a0
-  STA player_y
   JMP main
 .endproc

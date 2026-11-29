@@ -4,8 +4,6 @@
     JSR setup_current_operands
     JSR generate_random_next
     JSR generate_random_next
-    JSR draw_current_multiplication
-    JSR draw_next_multiplication
     JSR draw_next_letters
     RTS
 .endproc
@@ -78,18 +76,119 @@
     RTS
 .endproc
 
+; this is the interface to the multiplcation logic
 .proc generate_random_next
     ; move next values to current
     LDA next_question_operand_a
     STA current_question_operand_a
     LDA next_question_operand_b
     STA current_question_operand_b
-
+    JSR draw_current_multiplication
+    ; generate and draw two answers
+    JSR generate_answers
+    JSR draw_answers
     ; generate new next
     JSR generate_random_number_8_bit
     STA next_question_operand_a
     JSR generate_random_number_8_bit
     STA next_question_operand_b
+    JSR draw_next_multiplication
+    RTS
+.endproc
+; generates the correct answer of the current multiplication via a lookup table
+; store an offset number
+.proc generate_answers
+    LDY current_question_operand_a
+    DEY ; want to add 12 y - 1 times
+    LDX current_question_operand_b
+    DEX
+    LDA #$00
+    get_y:
+        CPY #$00
+        BEQ get_x    
+        CLC
+        ADC #$0c
+        DEY
+        JMP get_y
+    get_x:
+        CPX #$00
+        BEQ decide_answer_location
+        CLC
+        ADC #$01
+        DEX
+        JMP get_x
+    decide_answer_location:
+        TAX
+        LDA lookup_table, X
+        STA answer_a
+        STA answer_b
+    RTS
+.endproc
+
+; answers OAM $02B0, with the digits (most significant to least) tiles in $02B1, $02B5, $02B9 fir a,and  $02C1, $02C5, $02C9 for b
+.proc draw_answers 
+    
+    LDX #$00
+    outer_loop:
+        LDA answer_a
+        CPX #00
+        BEQ _
+        LDA answer_b
+        _:
+        CMP #100
+        BEQ eq_or_gt_100
+        BCS eq_or_gt_100
+        LDY #$20 ; less than 100, store 0 at digit 0
+        PHA
+        TYA
+        STA $02B1, X
+        PLA
+        JMP draw_digit_1 ; jump to skip branch-specific code
+        eq_or_gt_100:
+        ; num >= 100 store one in digit 0, deduct 100 from number
+        SEC
+        SBC #100
+        LDY #$21
+        PHA
+        TYA
+        STA $02B1, X
+        PLA
+        draw_digit_1:
+        CMP #9
+        BCS deduct_until_single_digit ; A is greater than 9
+        LDY #$20     ; is A is less or equal to 9, draw a zero at digit 1
+        PHA
+        TYA
+        STA $02B5, X
+        PLA
+        JMP draw_digit_2
+        deduct_until_single_digit:
+            LDY #$00
+            loop:
+                    ; deduct
+                    SEC
+                    SBC #10
+                    INY
+                    CMP #9
+                    BCS loop
+            ; y now holds the number we need on the 1st digit, we however needs to offset its value
+            ; X is being used and A holds the remaining number, so we need to use the stack
+            PHA ; store number A
+            TYA ; transfer Y to A
+            CLC
+            ADC #$20 ; add tile offset
+            STA $02B5, X
+            PLA ; restore number
+        draw_digit_2:
+            CLC
+            ADC #$20 ; add tile offset
+            STA $02B9, X
+        TXA
+        CLC
+        ADC #16
+        TAX
+        CPX #32
+        BNE outer_loop
     RTS
 .endproc
 
