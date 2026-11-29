@@ -4,6 +4,12 @@
     JSR update_player     
     JSR update_enemies
     JSR check_collision
+    ; TEMP if btn down pressed get new problem
+    LDA input
+    AND #BTN_DOWN ; BTN_A is pressed, 
+    BEQ cont
+    JSR generate_random_next
+    cont:
     RTS
 .endproc
 

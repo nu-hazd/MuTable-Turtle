@@ -1,10 +1,10 @@
 .proc initialize_multiplication_game
-    JSR setup_mult_table
-    JSR setup_next_operands
+    JSR setup_mult_table 
     JSR setup_current_operands
-    JSR generate_random_next
-    JSR generate_random_next
+    JSR setup_next_operands
     JSR draw_next_letters
+    JSR generate_random_next
+    JSR generate_random_next
     RTS
 .endproc
 
@@ -119,9 +119,30 @@
         JMP get_x
     decide_answer_location:
         TAX
+        ; load numerical answer to accumulator
         LDA lookup_table, X
-        STA answer_a
+        ; transfer acumulator to X temporarily
+        TAX 
+        JSR generate_random_number_8_bit
+        AND #%00000010 
+        BEQ answer_b_is_correct; if bit 1 is 1, store correct answer into b
+        STX answer_a
+        TXA
+        CLC
+        ADC current_question_operand_b ; offset wrong answer by operand b
         STA answer_b
+        LDA #$00
+        STA correct_answer
+        JMP return
+        answer_b_is_correct:
+        STX answer_b
+        TXA
+        CLC
+        ADC current_question_operand_a ; offset wrong answer by operand b
+        STA answer_a
+        LDA #$01
+        STA correct_answer
+    return:
     RTS
 .endproc
 
