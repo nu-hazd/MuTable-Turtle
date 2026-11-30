@@ -1,11 +1,11 @@
 .proc tick_game
 
+    JSR generate_random_next
     JSR get_input
     JSR update_player     
     JSR update_enemies
     JSR check_collision
     JSR check_answer
-
     RTS
 .endproc
 
@@ -167,5 +167,6 @@
 
 .proc lose
     ; TODO: make lose screen instead of reseting game
+    RTS
     JMP reset_handler
 .endproc

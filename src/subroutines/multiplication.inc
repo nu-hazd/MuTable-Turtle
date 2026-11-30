@@ -164,13 +164,8 @@
         PLA
         draw_digit_1:
         CMP #9
-        BCS deduct_until_single_digit ; A is greater than 9
-        LDY #$20     ; is A is less or equal to 9, draw a zero at digit 1
-        PHA
-        TYA
-        STA $02B5, X
-        PLA
-        JMP draw_digit_2
+        BEQ __ ; A is equal to nine
+        BCC __ ;  A is less than 9
         deduct_until_single_digit:
             LDY #$00
             loop:
@@ -178,16 +173,25 @@
                     SEC
                     SBC #10
                     INY
-                    CMP #9
+                    CMP #9 
+                    BEQ done
                     BCS loop
             ; y now holds the number we need on the 1st digit, we however needs to offset its value
             ; X is being used and A holds the remaining number, so we need to use the stack
+            done:
             PHA ; store number A
             TYA ; transfer Y to A
             CLC
             ADC #$20 ; add tile offset
             STA $02B5, X
             PLA ; restore number
+            JMP draw_digit_2
+        __:
+            LDY #$20     ; is A is less or equal to 9, draw a zero at digit 1
+            PHA
+            TYA     
+            STA $02B5, X
+            PLA
         draw_digit_2:
             CLC
             ADC #$20 ; add tile offset
