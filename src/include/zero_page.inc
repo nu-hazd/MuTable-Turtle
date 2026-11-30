@@ -9,6 +9,7 @@
     ; scrolling variables
     scroll_position: .res 1
     scroll_speed: .res 1
+    current_nametable: .res 1
     ; multiplication game variables
     counter: .res 1 ; used as the initial number for rnging
     current_question_operand_a: .res 1 ; current question A
@@ -19,6 +20,7 @@
     answer_a: .res 1 ; 
     answer_b: .res 1 ; one of the answers will be correct
     correct_answer: .res 1 ; store which answer is the correct one
+    ignore_input: .res 1 ; used to add one second of delay between between input reads
     ; enemy variables
     
     ; bits [7:5] correspond to enemy0, enemy1, enemy2 on screen respectively. 
@@ -29,5 +31,4 @@
     enemy_pos_x: .res 3
     test_lose: .res 1
     
-    lookup_table: .res 144
 .exportzp player_x, player_y

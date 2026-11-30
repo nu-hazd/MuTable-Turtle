@@ -8,7 +8,7 @@
     STA scroll_position
     STA enemy_status
     STA test_lose
-
+    STA current_nametable
     LDA #initial_scroll_speed
     STA scroll_speed
     

@@ -27,13 +27,23 @@
   STA OAMADDR
   LDA #$02
   STA OAMDMA
-  ; set scroll x position to current scroll_x valuie
-  LDA scroll_position
-  STA PPUSCROLL
+
   ; add scroll speed to current scroll position
+  LDA scroll_position
   CLC
   ADC scroll_speed
+  BCC cont ; check if we reached the end of the current nametable
+  TAX
+  LDA current_nametable
+  EOR #%00000001 ; flip nametable bit
+  STA current_nametable
+  ORA #%10001000 ; keep existing bits
+  STA PPUCTRL
+  TXA
+  
+  cont:
   STA scroll_position
+  STA PPUSCROLL
   ; set y scroll to 0
   LDA #$00
   STA PPUSCROLL

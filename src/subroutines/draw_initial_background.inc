@@ -57,7 +57,44 @@
     STA PPUADDR
     LDA #$05 ; name for grass
     STA PPUDATA
-    
+    ; draw cloud and bush
+    ; cloud
+    BIT PPUSTATUS
+    LDA #$20
+    STA PPUADDR
+    LDA #$86
+    STA PPUADDR
+    LDA #$07
+    STA PPUDATA
+    BIT PPUSTATUS
+    LDA #$23
+    STA PPUADDR
+    LDA #$C9
+    STA PPUADDR
+    LDA #%10101010
+    STA PPUDATA
+    ; bush
+    BIT PPUSTATUS
+    LDA #$27
+    STA PPUADDR
+    LDA #$22
+    STA PPUADDR
+    LDA #$08
+    STA PPUDATA
+    ; burd
+    BIT PPUSTATUS
+    LDA #$26
+    STA PPUADDR
+    LDA #08
+    STA PPUADDR
+    LDA #$09
+    STA PPUDATA
+    LDA #$27
+    STA PPUADDR
+    LDA #$E2
+    STA PPUADDR
+    LDA #%10101010
+    STA PPUDATA
     ; restore registers
     PLA
     TAY

@@ -4,25 +4,56 @@
     JSR update_player     
     JSR update_enemies
     JSR check_collision
-    ; TEMP if btn down pressed get new problem
-    LDA input
-    AND #BTN_DOWN ; BTN_A is pressed, 
-    BEQ cont
-    JSR generate_random_next
-    cont:
+    JSR check_answer
+
     RTS
 .endproc
 
-enemy_data:
-; 0
-.byte $C0, $65, $02 ,$98 ; head
-.byte $C8, $75, $02 ,$98 ; body
-; 1
-.byte $C0, $66, $02 ,$C8 ; head
-.byte $C8, $76, $02 ,$C8 ; body
-; 2
-.byte $C0, $65, $02 ,$f8 ; head
-.byte $C8, $75, $02 ,$f8 ; body
+.proc check_answer
+    LDA ignore_input
+    ; only proceed if ignore input is 00
+    CMP #$00
+    BEQ continue
+    DEC ignore_input ; decrease input timer
+    JMP return
+    continue:
+        LDA player_y
+        CMP #ground_level
+        BNE return ; if we are not on ground level, dont accept imput
+        LDA input
+        ; check if a pressed, by default preffer a
+        AND #BTN_A
+        BNE a_pressed
+        LDA input
+        ; check if b pressed
+        AND #BTN_B
+        BNE b_pressed
+        JMP return
+    a_pressed:
+        LDA correct_answer
+        CMP #00
+        BNE wrong_answer
+        JMP right_answer
+    b_pressed:
+        LDA correct_answer
+        CMP #01
+        BNE wrong_answer
+        JMP right_answer
+    
+    wrong_answer:
+        LDA #30
+        STA ignore_input ; ignore input for half a second
+        JMP generate_next
+    right_answer:
+        INC score
+        LDA jump_strength
+        STA velocity
+    generate_next:
+        JSR generate_random_next
+    return:
+        RTS
+.endproc
+
 
 
 
@@ -59,9 +90,10 @@ enemy_data:
         CMP #$08
         BEQ cont
         BCS cont
-        LDA #$FF
-        STA $0294, X
-        STA $0298, X
+        ; TODO: implement enemy spawn timers, disabling hiding so they loop for now
+        ; LDA #$FF 
+        ; STA $0294, X
+        ; STA $0298, X
         
         cont:
         TXA
@@ -134,7 +166,6 @@ enemy_data:
 .endproc
 
 .proc lose
-    LDA #$ff
-    STA test_lose
-    RTS
+    ; TODO: make lose screen instead of reseting game
+    JMP reset_handler
 .endproc

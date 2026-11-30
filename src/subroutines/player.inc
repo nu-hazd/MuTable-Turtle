@@ -8,7 +8,7 @@
     LDA #$F6 
     STA jump_strength
     ; gravity value
-    LDA #$01 
+    LDA #$00 
     STA gravity
     ; write player tile numbers
     LDA #$04
@@ -61,16 +61,7 @@
     ADC gravity
     STA velocity
     
-    LDA player_y
-    CMP #ground_level
-    BNE apply_velocity
-    LDA input ; load button inputs
-    AND #BTN_A ; BTN_A is pressed, 
-    BEQ apply_velocity ; if the button isnt pressed apply velocity
-    LDA jump_strength ; A = currentVelocity
-    STA velocity
-    
-    apply_velocity:
+    ; apply velocity
         LDA player_y
         CLC
         ADC velocity

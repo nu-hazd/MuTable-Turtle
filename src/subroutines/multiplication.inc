@@ -1,21 +1,9 @@
 .proc initialize_multiplication_game
-    JSR setup_mult_table 
     JSR setup_current_operands
     JSR setup_next_operands
     JSR draw_next_letters
     JSR generate_random_next
     JSR generate_random_next
-    RTS
-.endproc
-
-.proc setup_mult_table
-    LDX #$00
-    loop:
-        LDA mult_table, X
-        STA lookup_table, X
-        INX
-        CPX #144
-        BNE loop 
     RTS
 .endproc
 
@@ -120,7 +108,7 @@
     decide_answer_location:
         TAX
         ; load numerical answer to accumulator
-        LDA lookup_table, X
+        LDA mult_table, X
         ; transfer acumulator to X temporarily
         TAX 
         JSR generate_random_number_8_bit
