@@ -8,7 +8,7 @@
     LDA #$F6 
     STA jump_strength
     ; gravity value
-    LDA #$00 
+    LDA #$01 
     STA gravity
     ; write player tile numbers
     LDA #$04
