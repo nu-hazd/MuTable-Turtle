@@ -18,7 +18,7 @@ BTN_SELECT = %00100000
 BTN_B= %01000000
 BTN_A = %10000000
 
-initial_scroll_speed = 2
+initial_scroll_speed = 1
 initial_player_x = 32
 initial_player_y = 179
 difficulty_inc_threshold = 20 ; every twenty points increase difficulty

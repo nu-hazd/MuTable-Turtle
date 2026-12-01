@@ -145,9 +145,9 @@
         INX
         CPX #$18
         BNE loop
-    LDA #$98
+    LDA #$58
     STA enemy_pos_x
-    LDA #$C8
+    LDA #$A8
     LDX #$01
     STA enemy_pos_x, X
     LDA #$f8
@@ -248,6 +248,5 @@
 
 .proc lose
     ; TODO: make lose screen instead of reseting game
-    RTS
     JMP reset_handler
 .endproc
