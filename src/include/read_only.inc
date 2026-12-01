@@ -75,3 +75,12 @@ enemy_data:
     ; 2
     .byte $C0, $65, $02 ,$f8 ; head
     .byte $C8, $75, $02 ,$f8 ; body
+score_sprites:
+    .byte $18, $0A, $02, $00 ; letter s
+    .byte $18, $18, $02, $08 ; letter c
+    .byte $18, $19, $02, $10 ; letter o
+    .byte $18, $0C, $02, $18 ; letter r
+    .byte $18, $07, $02, $20 ; letter e
+    .byte $20, $20, $02, $00 ; digit 0
+    .byte $20, $20, $02, $08 ; digit 1
+    .byte $20, $20, $02, $10 ; digit 2

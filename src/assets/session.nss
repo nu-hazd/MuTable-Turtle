@@ -3,8 +3,8 @@ NSTssTXT
 BtnTiles=1
 BtnChecker=0
 BtnSelTiles=0
-BtnChrBank1=1
-BtnChrBank2=0
+BtnChrBank1=0
+BtnChrBank2=1
 BtnChrBank3=0
 BtnChrBank4=0
 BtnGridAll=1
@@ -58,10 +58,10 @@ VarBankActive_msprBuffer=0
 VarPalBank_mapBuffer=0
 VarPalBank_msprBuffer=0
 VarTileViewTagBuf=0
-VarBgPalCur=2
+VarBgPalCur=1
 VarPalActive=3
-VarTileActive=9
-VarBankActive=0
+VarTileActive=25
+VarBankActive=4096
 VarPPUMask=0
 VarPPUMaskSet0=0
 VarPPUMaskSet1=0
@@ -88,8 +88,8 @@ VarNameCopyW=-1
 VarNameCopyH=-1
 VarCHRSelectionL=9
 VarCHRSelectionR=10
-VarCHRSelectionT=0
-VarCHRSelectionB=1
+VarCHRSelectionT=1
+VarCHRSelectionB=2
 VarCHRCopyW=-1
 VarCHRCopyH=-1
 VarCHRCopyRect=1
@@ -175,7 +175,7 @@ RadioAutoexport_UseSubDir_NEXXT=0
 CheckAutoexport_MetatileAsBMP=0
 
 
-VarCHRSelected=00[9]0100[f6]
+VarCHRSelected=00[19]0100[e6]
 
 
 Palette=01192739011a2a16010f2d18012000100f1c21320f1122330f1223340f1324350f1324360f1526370f1627370f1928380f1829380f1b2a390f1b2b3c0f1c2c3b
@@ -184,10 +184,10 @@ Palette=01192739011a2a16010f2d18012000100f1c21320f1122330f1223340f1324350f132436
 PalUndo=01192739011a2a16010f2d18012000100f1c21320f1122330f1223340f1324350f1324360f1526370f1627370f1928380f1829380f1b2a390f1b2b3c0f1c2c3b
 
 
-CHRMain=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[5]1c3e1e00[4]1e72717f3f00[7]38[2]00[4]387ec6c700[b]245a8100[fa3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[a]28102800[b]804020100804020100[8]010204081020408000[48]1f3f37070f0c00[2]03[3]0100[2]1f0cf0f8d8c0e07000[2]80[3]00[3]f8307e99a5[2]bda5[2]7e007e[6]007eb9a5[2]b9a5bd7e007e[6]00[52]422418[2]244200[9]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[69]1f3f30[5]00[9]f8fc1c3c6ccc8c00[9]010307[2]01[3]00[9]80[7]00[a]1f3f30[2]000100[a]f8[2]0818f0c000[a]3f[2]00[3]0100[a]fc[2]0c[3]fc00[a]30[5]3f00[a]30[5]fc00[a]3f[2]30[2]3f[2]00[a]fc[2]00[2]fc[2]00[9]3f[2]30[4]3f00[9]f0[2]30[2]00[2]fc00[b]3f[2]00[e]fc[2]18306000[a]1f3f30[3]3f00[a]f8fc0c[3]fc00[a]3f[2]30[3]3f00[a]fc[2]0c[3]fc00[c8]3133363c383f1f00[9]0c[5]fcf800[9]01[5]3f[2]00[9]80[5]fc[2]00[9]070e1830[2]3f[2]00[e]fc[2]00[9]0100[4]3f[2]00[9]fc0c[4]fc[2]00[9]3f00[f]fc30[6]00[e]3f[2]00[9]06[2]0c[2]18f0e000[9]3f30[4]3f[2]00[9]fc0c[4]fc[2]00[a]0103060c183000[9]c08000[e]3f30[4]3f1f00[9]fc0c[4]fcf800[9]3f00[f]fc0c[6]00[9]ff00[15]3c[2]00[6]3c1c3e[5]e000[2]3e[2]0e[2]3e1e3e[2]00[e0]3c60007000[4]3c1c3c0c3c24[3]7800[7]063e[2]22[5]00[2890]
+CHRMain=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[5]1c3e1e00[4]1e72717f3f00[7]38[2]00[4]387ec6c700[b]245a8100[fa3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[a]28102800[b]804020100804020100[8]010204081020408000[48]1f3f37070f0c00[2]03[3]0100[2]1f0cf0f8d8c0e07000[2]80[3]00[3]f8307e99a5[2]bda5[2]7e007e[6]007eb9a5[2]b9a5bd7e007e[6]00fe80[6]fe00[8]7e42[6]7e00[39]422418[2]244200[9]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[69]1f3f30[5]00[9]f8fc1c3c6ccc8c00[9]010307[2]01[3]00[9]80[7]00[a]1f3f30[2]000100[a]f8[2]0818f0c000[a]3f[2]00[3]0100[a]fc[2]0c[3]fc00[a]30[5]3f00[a]30[5]fc00[a]3f[2]30[2]3f[2]00[a]fc[2]00[2]fc[2]00[9]3f[2]30[4]3f00[9]f0[2]30[2]00[2]fc00[b]3f[2]00[e]fc[2]18306000[a]1f3f30[3]3f00[a]f8fc0c[3]fc00[a]3f[2]30[3]3f00[a]fc[2]0c[3]fc00[c8]3133363c383f1f00[9]0c[5]fcf800[9]01[5]3f[2]00[9]80[5]fc[2]00[9]070e1830[2]3f[2]00[e]fc[2]00[9]0100[4]3f[2]00[9]fc0c[4]fc[2]00[9]3f00[f]fc30[6]00[e]3f[2]00[9]06[2]0c[2]18f0e000[9]3f30[4]3f[2]00[9]fc0c[4]fc[2]00[a]0103060c183000[9]c08000[e]3f30[4]3f1f00[9]fc0c[4]fcf800[9]3f00[f]fc0c[6]00[9]ff00[15]3c[2]00[6]3c1c3e[5]e000[2]3e[2]0e[2]3e1e3e[2]00[e0]3c60007000[4]3c1c3c0c3c24[3]7800[7]063e[2]22[5]00[2890]
 
 
-CHRUndo=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[5]1c3e1e00[4]1e72717f3f00[7]38[2]00[4]387ec6c700[b]245a8000[fa3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[a]28102800[b]804020100804020100[8]010204081020408000[48]1f3f37070f0c00[2]03[3]0100[2]1f0cf0f8d8c0e07000[2]80[3]00[3]f8307e99a5[2]bda5[2]7e007e[6]007eb9a5[2]b9a5bd7e007e[6]00[52]422418[2]244200[9]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[69]1f3f30[5]00[9]f8fc1c3c6ccc8c00[9]010307[2]01[3]00[9]80[7]00[a]1f3f30[2]000100[a]f8[2]0818f0c000[a]3f[2]00[3]0100[a]fc[2]0c[3]fc00[a]30[5]3f00[a]30[5]fc00[a]3f[2]30[2]3f[2]00[a]fc[2]00[2]fc[2]00[9]3f[2]30[4]3f00[9]f0[2]30[2]00[2]fc00[b]3f[2]00[e]fc[2]18306000[a]1f3f30[3]3f00[a]f8fc0c[3]fc00[a]3f[2]30[3]3f00[a]fc[2]0c[3]fc00[c8]3133363c383f1f00[9]0c[5]fcf800[9]01[5]3f[2]00[9]80[5]fc[2]00[9]070e1830[2]3f[2]00[e]fc[2]00[9]0100[4]3f[2]00[9]fc0c[4]fc[2]00[9]3f00[f]fc30[6]00[e]3f[2]00[9]06[2]0c[2]18f0e000[9]3f30[4]3f[2]00[9]fc0c[4]fc[2]00[a]0103060c183000[9]c08000[e]3f30[4]3f1f00[9]fc0c[4]fcf800[9]3f00[f]fc0c[6]00[9]ff00[15]3c[2]00[6]3c1c3e[5]e000[2]3e[2]0e[2]3e1e3e[2]00[e0]3c60007000[4]3c1c3c0c3c24[3]7800[7]063e[2]22[5]00[2890]
+CHRUndo=00[10]ff[8]00[10]ff[20]0081ff[7]f81fffe3ff[3]0007e0001c00[3]ff[2]9ffff99fff[2]00[2]6000066000[5]1c3e1e00[4]1e72717f3f00[7]38[2]00[4]387ec6c700[b]245a8100[fa3]030701[2]07030700[3]2f1f20000100c0e040[2]e0c0e000[3]e0[2]00[3]4262524a4642[3]00[8]7e40[2]7040[3]7e00[8]22[4]1c22[3]00[8]7c10[7]00[8]7e40[3]7e02[2]7e00[8]3c42[3]7e42[3]00[8]7e42[3]7e70484600[a]28102800[b]804020100804020100[8]010204081020408000[48]1f3f37070f0c00[2]03[3]0100[2]1f0cf0f8d8c0e07000[2]80[3]00[3]f8307e99a5[2]bda5[2]7e007e[6]007eb9a5[2]b9a5bd7e007e[6]00fe80[6]fe00[49]422418[2]244200[9]010204081020408000[8]804020100804020100[8]1824[2]2c3424[2]1800[8]081808[5]1c00[8]182404[2]0810203c00[8]1824041804[2]241800[8]24[4]3c04[3]00[8]3c20[2]3804[3]3800[8]081020[2]3824[2]1800[8]3c04[3]0810[3]00[8]1824[3]1824[2]1800[8]1824[3]1c04081000[69]1f3f30[5]00[9]f8fc1c3c6ccc8c00[9]010307[2]01[3]00[9]80[7]00[a]1f3f30[2]000100[a]f8[2]0818f0c000[a]3f[2]00[3]0100[a]fc[2]0c[3]fc00[a]30[5]3f00[a]30[5]fc00[a]3f[2]30[2]3f[2]00[a]fc[2]00[2]fc[2]00[9]3f[2]30[4]3f00[9]f0[2]30[2]00[2]fc00[b]3f[2]00[e]fc[2]18306000[a]1f3f30[3]3f00[a]f8fc0c[3]fc00[a]3f[2]30[3]3f00[a]fc[2]0c[3]fc00[c8]3133363c383f1f00[9]0c[5]fcf800[9]01[5]3f[2]00[9]80[5]fc[2]00[9]070e1830[2]3f[2]00[e]fc[2]00[9]0100[4]3f[2]00[9]fc0c[4]fc[2]00[9]3f00[f]fc30[6]00[e]3f[2]00[9]06[2]0c[2]18f0e000[9]3f30[4]3f[2]00[9]fc0c[4]fc[2]00[a]0103060c183000[9]c08000[e]3f30[4]3f1f00[9]fc0c[4]fcf800[9]3f00[f]fc0c[6]00[9]ff00[15]3c[2]00[6]3c1c3e[5]e000[2]3e[2]0e[2]3e1e3e[2]00[e0]3c60007000[4]3c1c3c0c3c24[3]7800[7]063e[2]22[5]00[2890]
 
 
 CHRCopy=00[4000]
@@ -357,14 +357,14 @@ MetatileSet_8x8_props=00[2000]
 MetatileSet_8x8_propsUndo=00[2000]
 
 
-MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_8x8=Unlabeled,Unlabeled
-MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+MetatileSetLabels_8x8=Unlabeled,Unlabeled
+MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
 CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
@@ -555,18 +555,18 @@ Checkpoint_MetatileSet_8x8_props=00[2000]
 Checkpoint_MetatileSet_8x8_propsUndo=00[2000]
 
 
-Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
 
 Checkpoint_32_NTSC_MsprDuration=00000006[100]

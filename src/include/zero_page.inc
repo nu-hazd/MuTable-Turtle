@@ -17,6 +17,7 @@
     next_question_operand_a: .res 1 ; next question A
     next_question_operand_b: .res 1 ; next question B
     score: .res 1 ; score
+    difficulty_increase_accumulator: .res 1 ; when it reaches a threshold, the scroll speed is increased
     answer_a: .res 1 ; 
     answer_b: .res 1 ; one of the answers will be correct
     correct_answer: .res 1 ; store which answer is the correct one

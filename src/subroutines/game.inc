@@ -1,11 +1,91 @@
 .proc tick_game
-
-    JSR generate_random_next
     JSR get_input
     JSR update_player     
     JSR update_enemies
     JSR check_collision
     JSR check_answer
+    RTS
+.endproc
+
+.proc increase_score
+    INC score
+    JSR draw_score
+    INC difficulty_increase_accumulator
+    LDA difficulty_increase_accumulator
+    CMP #difficulty_inc_threshold
+    BNE return
+    INC scroll_speed
+    LDA #$00
+    STA difficulty_increase_accumulator
+    return:
+        RTS
+.endproc
+; score numbers begin at 02E1
+.proc draw_score
+    LDA score
+    CMP #100
+    BEQ eq_or_gt_100
+    BCS eq_or_gt_100
+    LDY #$20 ; less than 100, store 0 at digit 0
+    PHA
+    TYA
+    STA $02F5
+    PLA
+    JMP draw_digit_1 ; jump to skip branch-specific code
+    eq_or_gt_100:
+        ; num >= 100 store one in digit 0, deduct 100 from number
+        SEC
+        SBC #100
+        LDY #$21
+        PHA
+        TYA
+        STA $02F5
+        PLA
+        draw_digit_1:
+        CMP #9
+        BEQ __ ; A is equal to nine
+        BCC __ ;  A is less than 9
+    deduct_until_single_digit:
+        LDY #$00
+        loop:
+            ; deduct
+            SEC
+            SBC #10
+            INY
+            CMP #9 
+            BEQ done
+            BCS loop
+            ; y now holds the number we need on the 1st digit, we however needs to offset its value
+            ; X is being used and A holds the remaining number, so we need to use the stack
+        done:
+        PHA ; store number A
+        TYA ; transfer Y to A
+        CLC
+        ADC #$20 ; add tile offset
+        STA $02F9
+        PLA ; restore number
+        JMP draw_digit_2
+        __:
+            LDY #$20     ; is A is less or equal to 9, draw a zero at digit 1
+            PHA
+            TYA     
+            STA $02FD
+            PLA
+        draw_digit_2:
+            CLC
+            ADC #$20 ; add tile offset
+            STA $02FD
+    RTS
+.endproc
+
+.proc setup_score
+    LDX #$00
+    loop:
+        LDA score_sprites, X
+        STA $02E0, X
+        INX
+        CPX #$00
+        BNE loop
     RTS
 .endproc
 
@@ -114,6 +194,7 @@
     JMP return
     
     change_current:
+        JSR increase_score
         INC enemy_status ; xxxxxx H L: add one to the end
         LDA enemy_status
         AND #%00000011 ; get current enemy status
