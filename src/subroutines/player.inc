@@ -5,7 +5,7 @@
     LDA #initial_player_y
     STA player_y
     ; -08 pxs per frame in twos complement
-    LDA #$F6 
+    LDA #$FA 
     STA jump_strength
     ; gravity value
     LDA #$01 
@@ -51,17 +51,53 @@
 .endproc
 
 .proc update_player
-    ; IF the player is on the ground AND BTN_A pressed: set velocity to jump strength
-    ; IF the player is in the air: decrease velocity
-    ; apply velocity to position, snap to position to #196 if more than
+    LDA gravity_negation
+    ; compare bit 7
+    AND #%10000000 
+    BEQ apply_gravity ; 1 AND 0 will set Z flag to one, apply gravity
     
-    ; apply gravity
-    LDA velocity
-    CLC
-    ADC gravity
-    STA velocity
+    ; if we reached this point, we want to 
+    ; 1) disable the negate flag if the corresponding BTN is no longer pressed
+    ; 2) disable the negate flag if bits 3:0 are zero
     
-    ; apply velocity
+    LDX input
+    ; ask if we want to check BTN A or B
+    ; if bit 6 is 0, use BTN A, otherwise used BTN B
+    LDA gravity_negation
+    AND #%01000000 ; if reg A has a 1 in bit 6, Zero flag WONT be set, so if flag NOT set, ask for B button
+    BNE check_b_pressed
+    
+    ;check_a_pressed
+        CPX #BTN_A
+        BNE disable_negation
+        JMP tick_down_time
+    check_b_pressed:
+        CPX #BTN_B
+        BNE disable_negation
+
+    tick_down_time:
+        DEC gravity_negation
+        LDA gravity_negation
+        AND #%00001111
+        BNE decide_frame_gravity
+    disable_negation:
+        LDA gravity_negation
+        EOR #%10000000 ; flip disable_flag
+        STA gravity_negation
+        JMP apply_gravity
+    decide_frame_gravity:
+        LDA frame_counter ; every other frame ignore gravity
+        AND #%00000111
+        CMP #$04
+        BNE apply_velocity
+    
+    apply_gravity:
+        LDA velocity
+        CLC
+        ADC gravity
+        STA velocity
+    
+    apply_velocity:
         LDA player_y
         CLC
         ADC velocity

@@ -10,6 +10,8 @@
     STA test_lose
     STA current_nametable
     STA score
+    STA frame_counter
+    STA difficulty_increase_accumulator
     LDA #initial_scroll_speed
     STA scroll_speed
     ; LDA #difficulty_inc_th

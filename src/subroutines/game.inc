@@ -1,4 +1,5 @@
 .proc tick_game
+    INC frame_counter
     JSR get_input
     JSR update_player     
     JSR update_enemies
@@ -125,9 +126,17 @@
         STA ignore_input ; ignore input for half a second
         JMP generate_next
     right_answer:
-        INC score
         LDA jump_strength
         STA velocity
+        LDA correct_answer
+        CMP #$00 ; if the correct answer is A
+        BNE correct_is_b
+        LDA #%10001100 ; 
+        STA gravity_negation
+        JMP generate_next
+        correct_is_b:
+            LDA #%11001100 ; 
+            STA gravity_negation
     generate_next:
         JSR generate_random_next
     return:
@@ -248,5 +257,6 @@
 
 .proc lose
     ; TODO: make lose screen instead of reseting game
+    RTS
     JMP reset_handler
 .endproc

@@ -4,8 +4,11 @@
     player_y: .res 1
     jump_strength: .res 1
     gravity: .res 1
+    ; [7] holds whether negation is active, [6] holds the last correct choice button [3-0] hold the frames where the player can negate gravity
+    gravity_negation: .res 1 
     velocity: .res 1
     input: .res 1
+    frame_counter: .res 1
     ; scrolling variables
     scroll_position: .res 1
     scroll_speed: .res 1
