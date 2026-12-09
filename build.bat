@@ -15,19 +15,28 @@ if not exist "build\object\" (
 )
 
 set "buildStep=Assembling src/main.asm"
-echo [1/3] %buildStep%
-ca65 src/main.asm -I src/include -I src/subroutines --bin-include-dir src/assets -o build/object/main.o
+echo [1/5] %buildStep%
+ca65 src/main.asm -I src/include  --bin-include-dir src/assets -o build/object/main.o
 if errorlevel 1 goto build_failed
 
-set "buildStep=Assembling src/subroutines/reset.asm"
-echo [2/3] %buildStep%
-ca65 src/subroutines/reset.asm -I src/include --bin-include-dir src/assets -o build/object/reset.o
+set "buildStep=Assembling src/parts/init.asm"
+echo [2/5] %buildStep%
+ca65 src/parts/init.asm -I src/include -o build/object/init.o
 if errorlevel 1 goto build_failed
 
+set "buildStep=Assembling src/parts/math.asm"
+echo [3/5] %buildStep%
+ca65 src/parts/math.asm -o build/object/math.o
+if errorlevel 1 goto build_failed
+
+set "buildStep=Assembling src/parts/game.asm"
+echo [4/5] %buildStep%
+ca65 src/parts/game.asm -I src/include -o build/object/game.o 
+if errorlevel 1 goto build_failed
 
 set "buildStep=Linking cart.nes"
-echo [3/3] %buildStep%
-ld65 build/object/reset.o build/object/main.o -C nes.cfg -o cart.nes
+echo [5/5] %buildStep%
+ld65 build/object/main.o build/object/init.o build/object/math.o build/object/game.o -C nes.cfg -o cart.nes
 if errorlevel 1 goto build_failed
 
 for %%R in ("cart.nes") do echo [SUCCESS] Built "%%~fR" [%%~zR bytes]

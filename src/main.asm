@@ -1,20 +1,45 @@
-.include "constants.inc"
 .include "header.inc"
+.include "constants.inc"
 .include "zero_page.inc"
 
 .segment "CODE"
 
-.include "player.inc"
-.include "init.inc"
-.include "multiplication.inc"
-.include "game.inc"
-.import reset_handler
+.proc reset_handler
+  SEI
+  CLD
+  LDX #$40
+  STX $4017
+  LDX #$FF
+  TXS
+  INX
+  STX $2000
+  STX $2001
+  STX $4010
+  BIT $2002
+  vblankwait:
+      BIT $2002
+      BPL vblankwait
+  LDX #$00
+  LDA #$FF
+  clear_oam:
+      STA $0200,X ; set sprite y-positions off the screen
+      INX
+      INX
+      INX
+      INX
+      BNE clear_oam
+  vblankwait2:
+      BIT $2002
+      BPL vblankwait2
+  JMP main
+.endproc
 
 
 .proc irq_handler
   RTI
 .endproc
 
+.import tick_game
 .proc nmi_handler
   ; save registers
   PHA
@@ -60,6 +85,7 @@
 .endproc
 
 
+.import init
 
 .export main
 .proc main
@@ -72,7 +98,6 @@
 .segment "VECTORS"
 .addr nmi_handler, reset_handler, irq_handler
 
-.include "read_only.inc"
 
 .segment "CHR" 
 .incbin "CHR.chr"
