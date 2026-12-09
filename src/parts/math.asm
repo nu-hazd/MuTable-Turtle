@@ -33,8 +33,9 @@ mult_table:
         RTS
 .endproc
 
-; this is the interface to the games
+
 .export generate_next
+; interface into math component
 .proc generate_next
     ; move next values to current
     LDA next_question_operand_a
@@ -107,44 +108,25 @@ mult_table:
 ; answers OAM $0270, with the digits (most significant to least) tiles in $02B1, $02B5, $02B9 fir a,and  $02C1, $02C5, $02C9 for b
 .proc draw_answers 
     LDX #$00
-outer_loop:
-    LDA answer_a
-    CPX #00
-    BEQ _
-    LDA answer_b
-    _:
-    CMP #100
-    BEQ eq_or_gt_100
-    BCS eq_or_gt_100
-    LDY #$20 ; less than 100, store 0 at digit 0
-    PHA
-    TYA
-    STA $02B1, X
-    PLA
-    JMP draw_digit_1 ; jump to skip branch-specific code
-    eq_or_gt_100:
-    ; num >= 100 store one in digit 0, deduct 100 from number
-    SEC
-    SBC #100
-    LDY #$21
-    PHA
-    TYA
-    STA $02B1, X
-    PLA
+    outer_loop:
+        LDA answer_a
+        CPX #00
+        BEQ draw_digit_1
+        LDA answer_b
     draw_digit_1:
-    CMP #9
-    BEQ __ ; A is equal to nine
-    BCC __ ;  A is less than 9
-    deduct_until_single_digit:
+        CMP #9
+        BEQ leq_9 ; A is equal to nine
+        BCC leq_9 ;  A is less than 9
+    ; deduct_until_single_digit
         LDY #$00
         loop:
-                ; deduct
-                SEC
-                SBC #10
-                INY
-                CMP #9 
-                BEQ done
-                BCS loop
+            ; deduct
+            SEC
+            SBC #10
+            INY
+            CMP #9 
+            BEQ done
+            BCS loop
         ; y now holds the number we need on the 1st digit, we however needs to offset its value
         ; X is being used and A holds the remaining number, so we need to use the stack
         done:
@@ -152,24 +134,24 @@ outer_loop:
         TYA ; transfer Y to A
         CLC
         ADC #$20 ; add tile offset
-        STA $02B5, X
+        STA $0271, X
         PLA ; restore number
         JMP draw_digit_2
-    __:
+    leq_9:
         LDY #$20     ; is A is less or equal to 9, draw a zero at digit 1
         PHA
         TYA     
-        STA $02B5, X
+        STA $0271, X
         PLA
     draw_digit_2:
         CLC
         ADC #$20 ; add tile offset
-        STA $02B9, X
+        STA $0275, X 
     TXA
     CLC
-    ADC #16
+    ADC #12
     TAX
-    CPX #32
+    CPX #24
     BNE outer_loop
     RTS
 .endproc
@@ -205,53 +187,13 @@ outer_loop:
 .endproc
 
 .proc draw_next_multiplication
-    ; draw_operand_a:
-    ;     ; load operand a, determine if it is smaller or equal to 9
-    ;     LDA next_question_operand_a
-    ;     CMP #$09
-    ;     BEQ op_a_leq_nine ; equal
-    ;     BCC op_a_leq_nine ; smaller
-        
-    ;     ; operand a:  digit 0 $0220->$0223, digit 1 $0224->$0227
-    ;     op_a_gt_nine:
-    ;         SEC
-    ;         SBC #$0a
-    ;         CLC
-    ;         ; set digit 0 to 1, set digit 1 to reg A
-    ;         ADC #$20 ; first number tile begins at $20
-    ;         STA $0225
-    ;         LDA #$21 ; number 1 in digit 0
-    ;         STA $0221
-    ;         JMP draw_operand_b
-    ;     op_a_leq_nine:
-    ;         CLC
-    ;         ADC #$20
-    ;         STA $0225
-    ;         LDA #$20 ; number 0 in digit 0
-    ;         STA $0221
-    ; draw_operand_b:
-    ;     LDA next_question_operand_b
-    ;     CMP #$09
-    ;     BEQ op_b_leq_nine ; equal
-    ;     BCC op_b_leq_nine ; smaller
-        
-    ;     ; operand b:  digit 0 $0228->$022b, digit 1 $022c->$022f
-    ;     op_b_gt_nine:
-    ;         SEC
-    ;         SBC #$0a
-    ;         CLC
-    ;         ; set digit 0 to 1, set digit 1 to reg A
-    ;         ADC #$20 ; first number tile begins at $20
-    ;         STA $022d
-    ;         LDA #$21 ; number 1 in digit 0
-    ;         STA $0229
-    ;         RTS
-    ;     op_b_leq_nine:
-    ;         CLC
-    ;         ADC #$20
-    ;         STA $022d
-    ;         LDA #$20 ; number 0 in digit 0
-    ;         STA $0229
+    LDA next_question_operand_a
+    CLC
+    ADC #$20
+    STA $0241
+    LDA next_question_operand_b
+    CLC
+    ADC #$20
+    STA $0249
     RTS
-    
 .endproc

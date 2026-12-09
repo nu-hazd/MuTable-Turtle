@@ -1,9 +1,8 @@
 .include "constants.inc"
 .segment "ZEROPAGE"
-.importzp score, frame_counter,current_nametable, scroll_position, scroll_speed, counter
+.importzp score, frame_counter,current_nametable, scroll_position, scroll_speed
 .importzp player_x, player_y, velocity, gravity_negation, gravity, input, ignore_input
-.importzp enemy_pos_x, enemy_status, difficulty_increase_accumulator
-.importzp current_question_operand_a, current_question_operand_b, next_question_operand_a, next_question_operand_b, answer_a, correct_answer
+.importzp enemy_pos_x, enemy_status, difficulty_increase_accumulator,  enemy_spawn_rate, next_spawn_time, spawn_timer
 .segment "RODATA"
 palettes:
     ; background palette
@@ -47,10 +46,10 @@ ui_sprite_data:
     ; answers display data
     .byte (answers_coord_y+0)*8, $20, $02, (answers_coord_x+0)*8 ; answer a digit 0
     .byte (answers_coord_y+0)*8, $20, $02, (answers_coord_x+1)*8 ; answer a digit 1
-    .byte (answers_coord_y+1)*8, $16, $02, ((answers_coord_x+0)*8)+4 ; button a
+    .byte (answers_coord_y+1)*8+4, $16, $02, ((answers_coord_x+0)*8)+4 ; button a
     .byte (answers_coord_y+0)*8, $20, $02, (answers_coord_x+4)*8 ; answer b digit 0
     .byte (answers_coord_y+0)*8, $20, $02, (answers_coord_x+5)*8 ; answer b digit 1
-    .byte (answers_coord_y+1)*8, $17, $02, ((answers_coord_x+4)*8)+4 ; button b
+    .byte (answers_coord_y+1)*8+4, $17, $02, ((answers_coord_x+4)*8)+4 ; button b
 
 
 enemy_data:
@@ -172,14 +171,19 @@ enemy_data:
 
 
 .proc setup_enemies
-    LDX #$00
+    LDA #initial_spawn_rate
+    STA enemy_spawn_rate
+    STA next_spawn_time ; initialize first spawn time without offset
+    SEC
+    SBC #$01 
+    STA spawn_timer ; make it so an enemy spawns the next frame
+    LDX #00
     loop:
         LDA enemy_data, X
         STA $0294, X
         INX
         CPX #$18
         BNE loop
-    LDX #$0
     LDA enemy_data+3
     STA enemy_pos_x
     

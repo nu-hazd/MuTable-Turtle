@@ -45,5 +45,7 @@ current_coord_y = 10
 answers_coord_x = 13
 answers_coord_y = 13
 
-; how many points are needed between each difficulty-up
-difficulty_inc_threshold = 20 
+
+difficulty_inc_threshold = 20  ; how many points are needed between each difficulty-up
+initial_spawn_rate = %10111100 ; 2-frame offset, 60 frames base 
+spawn_rate_offset = $05 ; each time a new spawn

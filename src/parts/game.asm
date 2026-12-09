@@ -246,6 +246,7 @@
         AND #BTN_A
         BNE a_pressed
         ; check if b pressed
+        TXA
         AND #BTN_B
         BNE b_pressed
         JMP return
@@ -289,13 +290,11 @@
     LDA difficulty_increase_accumulator
     CMP #difficulty_inc_threshold
     BNE return
-    INC scroll_speed
-    LDA #$00
-    STA difficulty_increase_accumulator
     return:
-        RTS
+    RTS
 .endproc
-; TODO: update to match new OAM mapping
+
+
 .proc draw_score
     LDA score
     CMP #100
