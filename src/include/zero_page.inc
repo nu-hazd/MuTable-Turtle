@@ -2,7 +2,6 @@
     ; player movement variables
     player_x: .res 1
     player_y: .res 1
-    jump_strength: .res 1
     gravity: .res 1
     ; [7] holds whether negation is active, [6] holds the last correct choice button [3-0] hold the frames where the player can negate gravity
     gravity_negation: .res 1 
@@ -19,11 +18,11 @@
     current_question_operand_b: .res 1 ; current question B
     next_question_operand_a: .res 1 ; next question A
     next_question_operand_b: .res 1 ; next question B
-    score: .res 1 ; score
-    difficulty_increase_accumulator: .res 1 ; when it reaches a threshold, the scroll speed is increased
     answer_a: .res 1 ; 
     answer_b: .res 1 ; one of the answers will be correct
     correct_answer: .res 1 ; store which answer is the correct one
+    score: .res 1 ; score
+    difficulty_increase_accumulator: .res 1 ; when it reaches a threshold, the scroll speed is increased
     ignore_input: .res 1 ; used to add one second of delay between between input reads
     ; enemy variables
     
@@ -33,6 +32,8 @@
     
     ; store enemy horizontal positions in zero page to avoid reading OAM
     enemy_pos_x: .res 3
-    test_lose: .res 1
     
-.exportzp player_x, player_y
+.exportzp score, frame_counter,current_nametable, scroll_position, scroll_speed, counter
+.exportzp player_x, player_y, velocity, gravity_negation, gravity, input, ignore_input
+.exportzp enemy_pos_x, enemy_status, difficulty_increase_accumulator
+.exportzp current_question_operand_a, current_question_operand_b, next_question_operand_a, next_question_operand_b, answer_a, answer_b, correct_answer
