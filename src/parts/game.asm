@@ -15,7 +15,7 @@
     JSR get_input
     JSR update_player     
     JSR update_enemies
-    JSR check_collision
+    ; JSR check_collision
     JSR check_answer
     RTS
 .endproc
@@ -139,94 +139,136 @@
         RTS
 .endproc
 
-; TODO: change to match new OAM mapping
+; enemy OAM in $0288->$029F
+; each enemy uses two sprites
 .proc update_enemies
-    ; move all enemies to the left
-    LDY #$00
-    LDX #$00
-    loop:
+    LDX #00
+    move_enemy:
+        ; TXA
+        ; TAY ; save index position in Y reg
+        ; update zero page, logical, values
         LDA enemy_pos_x, X
         SEC
-        SBC scroll_speed
-        STA $0297, Y ; enemy oam begins at $0294, head
-        STA $029B, Y ; torso
-        STA enemy_pos_x, X
-
-        ; check if the enemy reached the edge of the screen
-        CMP #$08
-        BEQ cont
-        BCS cont
-        ; TODO: implement enemy spawn timers, disabling hiding so they loop for now
-        ; LDA #$FF 
-        ; STA $0294, X
-        ; STA $0298, X
-        
-        cont:
-        TYA
-        CLC
-        ADC #$08
+        SBC scroll_speed 
+        STA enemy_pos_x, X 
+        ; check if current X is active enemy index, if so, check collision
+        ;       %00000000   A
+        ; xor   %11110000   enemy status
+        ;       %11110000   A
+        ; and   %00000011   
+        ;       %00000000   zero carry will be clear if not current enemy
+        TXA
+        EOR enemy_status
+        AND #%00000011       ; inspect only the two index bits
+        BNE check_hide_enemy ; different indexes: skip collision
+        TXA 
         TAY
-        INX
-        CPX #$03
-        BNE loop
-    ; check if the current enemy is to the left of the player, so x <= 32px
-    LDA enemy_status
-    AND #%00000011 ; mask what enemy number we want to check
-    TAX
-    LDA enemy_pos_x, X
-    CMP #initial_player_x
-    BEQ change_current ; equal to player_x
-    BCC change_current ; less than player_x
-    JMP return ; still infront, do nothing
-    
-    change_current:
-        JSR increase_score
-        INC enemy_status ; xxxxxx H L: add one to the end
-        LDA enemy_status
-        AND #%00000011 ; get current enemy status
-        CMP #%11 ; if current is 3...
-        BNE return
-        LDA enemy_status
-        AND #%11111100 ; ...reset to current 0
-        STA enemy_status
-    return:
-        RTS
-.endproc
 
-; check only the position of the nearest enemy
-.proc check_collision
-    LDA enemy_status
-    AND #%00000011 ; mask current enemy index
-    TAX ; save index in X
-    ; every enemy is two sprites, so we need to multiply each index by 8 to get the correct OAM position
-    ASL A
-    ASL A
-    ASL A
-    TAY ; save OAM offset in Y
-    LDA enemy_pos_x, X 
-    
-    ; check_horizontal_range:
-        ; player is colliding horizontally when $20 <= enemy_pos <= 2a
-        CMP #$20
-        BCC did_not_collide ; less than $20, behind the player, did not collide
-        CMP #$2a
-        BCS did_not_collide ; more than $2a, infront of the player, did not collide
-
-    ; check_vertical_range, this means the player is colliding (in the x axis) with the current enemy
-        LDA $0299, Y ; get tile number
-        LDY #186 ; small guy up-most pixel by defult
-        CMP #$76 ; check if A contains tile number 76, corresponding to the taller enemy sprite
-        BNE check ; it isn't the tall enemy, use shorter hitbox
-        LDY #180 ; use taller hitbox
-        check:
+        ; xxxABC YZ ; we cant to check A, B or C based on numerical YZ value, at this point, A contains 0, 1 or 2
+        ; xxxxx1 xx we want to start the mask at index 2, shift it left YZ times
+        LDA #%00000100
+        find_current_enemy_type:
+            CPX #00
+            BEQ found
+            ASL A
+            DEX 
+            JMP find_current_enemy_type
+        found:
+            AND enemy_status
+            BNE tall_enemy
+            TYA
+            TAX ; restore loop index
+            LDY #s_enemy_hitbox_y
+            JMP check_collision
+        tall_enemy: 
+            TYA
+            TAX ; restore loop index
+            LDY #t_enemy_hitbox_y
+        check_collision:
+            LDA enemy_pos_x, X 
+            ; check_horizontal collisions
+            CMP #(initial_player_x-2)
+            BCC did_not_collide ; less than $20, behind the player, did not collide
+            CMP #(initial_player_x+10)
+            BCS did_not_collide ; more than $2a, infront of the player, did not collide
             CPY player_y ; if player Y is below reg Y, which contains the enemy height
             BEQ collided ; we collided because we are on the enemy vertical coordinate
             BCC collided ; we collided because we are below the enemy vertical coordinate
-    did_not_collide: ; do nothing if we collided
-        RTS
-    collided: ; lose the game if we collided
-        JSR lose
-    RTS ; this rts is kinda sus but i will leave it here just in case
+        did_not_collide: ; do nothing if we didnt collide
+            JMP check_hide_enemy
+        collided: ; lose the game if we collided
+            JSR lose
+        check_hide_enemy:
+            LDA enemy_pos_x, X
+            CMP #04 ; check if the current enemy's position is at the edge of the screen
+            BCS horizontal_movement ; if it is still more than 8, continue with movement
+            JSR hide_enemy
+    horizontal_movement:
+        PHA ; save current enemy position
+        TXA ; transfer index to accumulator for multiplication
+        TAY ; save loop index in Y
+        ASL A ; multiply index by 8
+        ASL A
+        ASL A 
+        TAX 
+        PLA ; restore enemy position 
+        ; save positions to OAM
+        STA $028b, X ; move head horizontally
+        STA $028f, X ; move body horizontally
+        TYA
+        TAX ; restore loop index
+        INX
+        CPX #03
+        BNE move_enemy
+    RTS
+.endproc
+; check only the position of the nearest enemy
+.proc hide_enemy
+    ; enemy to-hide index in X register
+    ; need to disable active bit and set OAM y positions to FF
+    PHA ; save accumulator value in stack
+    TXA
+    TAY ; save enemy index in Y reg
+    LDA #%01111111 ; try to hide enemy 0 by default
+    loop:   
+        CPX #00
+        BEQ done
+        SEC
+        ROR A ; move disable bit to the right
+        DEX
+        JMP loop
+    done:
+        AND enemy_status 
+        STA enemy_status ; disable enemy at index X active flag
+        TYA ; restore index in accumulator
+        ASL A
+        ASL A
+        ASL A
+        TAX
+        LDA #ground_level
+        STA $0288, X ; hide head 
+        LDA #ground_level+8
+        STA $028c, X ; hide body 
+    ; JSR increase_score ; jumped over enemy, increase score
+    TYA
+    TAX ; restore enemy index
+    INX ; add one to the index
+    CPX #$03
+    BNE update_status
+    LDX #$00 ; loop back to zero if index is three
+    update_status:
+        TXA                 ; next index: 0, 1, or 2
+        PHA
+        LDA enemy_status
+        AND #%11111100      ; preserve flags, clear old index
+        STA enemy_status
+        PLA
+        ORA enemy_status    ; combine next index with preserved flags
+        STA enemy_status
+    TYA
+    TAX
+    PLA
+    RTS
 .endproc
 
 .proc check_answer
@@ -286,11 +328,11 @@
 .proc increase_score
     INC score
     JSR draw_score
-    INC difficulty_increase_accumulator
-    LDA difficulty_increase_accumulator
-    CMP #difficulty_inc_threshold
-    BNE return
-    return:
+    ; INC difficulty_increase_accumulator
+    ; LDA difficulty_increase_accumulator
+    ; CMP #difficulty_inc_threshold
+    ; BNE return
+    ; return:
     RTS
 .endproc
 
@@ -353,7 +395,7 @@
 .endproc
 
 .proc lose
-    ; TODO: make lose screen instead of reseting game
+    JSR increase_score
     RTS
 .endproc
 

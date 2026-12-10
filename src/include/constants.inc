@@ -24,11 +24,11 @@ BTN_A = %10000000
 ; Initialization constants
 
 ; How fast the screen moves. Translates directly into difficulty.
-initial_scroll_speed = 2
+initial_scroll_speed = 1
 
 ; player initilization constants
 ground_level = 192
-initial_player_x = 32
+initial_player_x = 16
 initial_player_y = ground_level
 
 ; player movement constants
@@ -45,7 +45,9 @@ current_coord_y = 10
 answers_coord_x = 13
 answers_coord_y = 13
 
-
+; difficulty
 difficulty_inc_threshold = 20  ; how many points are needed between each difficulty-up
 initial_spawn_rate = %10111100 ; 2-frame offset, 60 frames base 
 spawn_rate_offset = $05 ; each time a new spawn
+s_enemy_hitbox_y = 186
+t_enemy_hitbox_y = 180

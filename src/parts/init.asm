@@ -54,14 +54,14 @@ ui_sprite_data:
 
 enemy_data:
     ; 0
-    .byte $C0, $65, $02 ,$98 ; head
-    .byte $C8, $75, $02 ,$98 ; body
+    .byte ground_level, $65, $02 ,$FF ; head
+    .byte ground_level+8, $75, $02 ,$FF ; body
     ; 1
-    .byte $C0, $66, $02 ,$C8 ; head
-    .byte $C8, $76, $02 ,$C8 ; body
+    .byte ground_level, $65, $02 ,$FF ; head
+    .byte ground_level+8, $75, $02 ,$FF ; body
     ; 2
-    .byte $C0, $65, $02 ,$f8 ; head
-    .byte $C8, $75, $02 ,$f8 ; body
+    .byte ground_level, $66, $02 ,$FF ; head
+    .byte ground_level+8, $75, $02 ,$FF ; body
 
 
 .segment "CODE"
@@ -72,8 +72,7 @@ enemy_data:
     ; Revert all values to 0
     LDA #$00
     STA velocity
-    STA scroll_position
-    STA enemy_status
+    STA scroll_position 
     STA current_nametable
     STA score
     STA frame_counter
@@ -178,20 +177,21 @@ enemy_data:
     SBC #$01 
     STA spawn_timer ; make it so an enemy spawns the next frame
     LDX #00
-    loop:
+    loop: ; initialize palette and tile to enemy type 0
         LDA enemy_data, X
-        STA $0294, X
+        STA $0288, X
         INX
         CPX #$18
         BNE loop
-    LDA enemy_data+3
-    STA enemy_pos_x
-    
-    LDA enemy_data+11
-    STA enemy_pos_x+1
-    
-    LDA enemy_data+19
-    STA enemy_pos_x+2
+    temp:
+        LDA #$50
+        STA enemy_pos_x
+        LDA #$90
+        STA enemy_pos_x+1
+        LDA #$c0
+        STA enemy_pos_x+2
+    LDA #%11110000 
+    STA enemy_status
     RTS
 .endproc
 
