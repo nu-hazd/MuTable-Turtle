@@ -19,6 +19,7 @@ mult_table:
 
 .segment "CODE"
 
+.export get_random_2to9
 ; returns number a number in the interval [2, 9] in accumulator using linear-feeback shift register
 .proc get_random_2to9 
     INC counter

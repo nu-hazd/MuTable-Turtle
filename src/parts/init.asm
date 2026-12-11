@@ -54,14 +54,14 @@ ui_sprite_data:
 
 enemy_data:
     ; 0
-    .byte ground_level, $65, $02 ,$FF ; head
-    .byte ground_level+8, $75, $02 ,$FF ; body
+    .byte $FF, $65, $02 ,$FF ; head
+    .byte $FF, $75, $02 ,$FF ; body
     ; 1
-    .byte ground_level, $65, $02 ,$FF ; head
-    .byte ground_level+8, $75, $02 ,$FF ; body
+    .byte $FF, $65, $02 ,$FF ; head
+    .byte $FF, $75, $02 ,$FF ; body
     ; 2
-    .byte ground_level, $66, $02 ,$FF ; head
-    .byte ground_level+8, $75, $02 ,$FF ; body
+    .byte $FF, $66, $02 ,$FF ; head
+    .byte $FF, $75, $02 ,$FF ; body
 
 
 .segment "CODE"
@@ -184,13 +184,13 @@ enemy_data:
         CPX #$18
         BNE loop
     temp:
-        LDA #$50
+        LDA #$FF
         STA enemy_pos_x
-        LDA #$90
+        LDA #$FF
         STA enemy_pos_x+1
-        LDA #$c0
+        LDA #$FF
         STA enemy_pos_x+2
-    LDA #%11110000 
+    LDA #%00000000 
     STA enemy_status
     RTS
 .endproc

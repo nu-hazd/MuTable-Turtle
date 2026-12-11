@@ -3,7 +3,7 @@
 .segment "ZEROPAGE"
 .importzp score, frame_counter, scroll_speed, difficulty_increase_accumulator, correct_answer
 .importzp player_x, player_y, velocity, gravity_negation, gravity, input, ignore_input
-.importzp enemy_pos_x, enemy_status
+.importzp enemy_pos_x, enemy_status, enemy_spawn_rate, next_spawn_time, spawn_timer
 
 .segment "CODE"
 .import generate_next ; import math.asm update method
@@ -166,11 +166,11 @@
 
         ; xxxABC YZ ; we cant to check A, B or C based on numerical YZ value, at this point, A contains 0, 1 or 2
         ; xxxxx1 xx we want to start the mask at index 2, shift it left YZ times
-        LDA #%00000100
+        LDA #%00010000
         find_current_enemy_type:
             CPX #00
             BEQ found
-            ASL A
+            LSR A
             DEX 
             JMP find_current_enemy_type
         found:
@@ -200,9 +200,10 @@
             JSR lose
         check_hide_enemy:
             LDA enemy_pos_x, X
-            CMP #04 ; check if the current enemy's position is at the edge of the screen
-            BCS horizontal_movement ; if it is still more than 8, continue with movement
+            CMP #00 ; check if the current enemy's position is at the edge of the screen
+            BCS horizontal_movement ; if it is still more than 2, continue with movement
             JSR hide_enemy
+        ; check if we want to spawn an enemy
     horizontal_movement:
         PHA ; save current enemy position
         TXA ; transfer index to accumulator for multiplication
@@ -220,9 +221,121 @@
         INX
         CPX #03
         BNE move_enemy
+    LDA next_spawn_time
+    CMP spawn_timer
+    BEQ try_spawn_enemy
+    INC spawn_timer
     RTS
 .endproc
-; check only the position of the nearest enemy
+
+.import get_random_2to9
+; 
+; set x coord in zero page to FF done
+; change y coord of sprite to ground level
+; change oam head tile based on rng
+; change enemy status corresponding bit to tall or small
+; flip on-screen bit done
+.proc try_spawn_enemy
+    LDA enemy_status
+    LDX #$00
+    find_available_slot: ; look for the first 0 in the first 3 bits
+        ROL
+        BCC found
+        INX
+        CPX #$03 ; if we reach three, zero flag will be set, no slots were found
+        BNE find_available_slot
+    JMP not_found
+    found:
+        TXA
+        PHA ; store enemy found number, 0, 1 or 2
+        ; change enemy status on-screen bit to true
+        LDA #%10000000
+        align_active_bit:
+            CPX #$00
+            BEQ flip_active_bit
+            LSR
+            DEX
+            JMP align_active_bit 
+        flip_active_bit: ; A will be %10000000, %01000000 or %00100000
+            EOR enemy_status ; flip aligned_bit
+            STA enemy_status
+        PLA
+        TAX
+        LDA #$FF
+        STA enemy_pos_x, X ; update logical positional value
+        TXA
+        PHA ; save enemy number in stack
+        ASL
+        ASL
+        ASL ; get OAM offset by multypling by 8
+        TAX ; X is now OAM offset
+        LDA #$FF
+        STA $028b, X ; update oam position for head
+        STA $028f, X ; updatr oam position for body
+        LDA #ground_level
+        STA $0288, X ; store head position
+        LDA #ground_level+8
+        STA $028c, X ; store body position
+        LDA #$75 ; name of the shared body tile
+        STA $028d, X
+        LDY #$65 ; y contains tile number for the head of an enemy, small by default
+        JSR get_random_2to9
+        CMP #08 ; 2/9 chance of being big 
+        BCC small_enemy 
+        LDY #$66 ; big head
+        big_enemy:
+            PLA ; get index position from stack
+            TAX ; store in x
+            PHA ; return index position to stack
+            LDA #%00010000 ; initialize
+            loop_big:
+                CPX #$00
+                BEQ mask_status_big
+                LSR 
+                DEX
+                JMP loop_big
+            mask_status_big:
+                ORA enemy_status
+                STA enemy_status
+                JMP update_tiles
+        small_enemy:
+            PLA ; get index position from stack
+            TAX ; store in x
+            PHA ; return index position to stack
+            LDA #%11101111
+            loop_small:
+                CPX #$00
+                BEQ mask_status_small
+                SEC
+                ROR
+                DEX
+                JMP loop_small
+            mask_status_small:
+                AND enemy_status
+                STA enemy_status
+        update_tiles:
+            PLA ; get index position from stack
+            TAX ; store in x
+            ASL
+            ASL
+            ASL ; multiply by 8 to get OAM offset
+            TAX ; transfer to X
+            TYA
+            STA $0289, X ; store previously decided head tile name into OAM
+        LDA #$00
+        STA spawn_timer
+        JSR get_random_2to9
+        CLC
+        ADC enemy_spawn_rate
+        STA next_spawn_time
+        JMP return
+    not_found:
+        DEC spawn_timer ; make it so the game checks for available slot next frame
+    return:
+        RTS
+.endproc
+
+
 .proc hide_enemy
     ; enemy to-hide index in X register
     ; need to disable active bit and set OAM y positions to FF
@@ -245,11 +358,10 @@
         ASL A
         ASL A
         TAX
-        LDA #ground_level
+        LDA #$ff
         STA $0288, X ; hide head 
-        LDA #ground_level+8
+        LDA #$ff
         STA $028c, X ; hide body 
-    ; JSR increase_score ; jumped over enemy, increase score
     TYA
     TAX ; restore enemy index
     INX ; add one to the index
@@ -308,6 +420,9 @@
         STA ignore_input 
         JMP next
     right_answer:
+        JSR increase_score
+        LDA #natural_answer_delay
+        STA ignore_input
         LDA #jump_strength
         STA velocity
         LDA correct_answer
@@ -328,11 +443,14 @@
 .proc increase_score
     INC score
     JSR draw_score
-    ; INC difficulty_increase_accumulator
-    ; LDA difficulty_increase_accumulator
-    ; CMP #difficulty_inc_threshold
-    ; BNE return
-    ; return:
+    INC difficulty_increase_accumulator
+    LDA difficulty_increase_accumulator
+    CMP #difficulty_inc_threshold
+    BNE return
+    DEC enemy_spawn_rate
+    LDA #00
+    STA difficulty_increase_accumulator
+    return:
     RTS
 .endproc
 

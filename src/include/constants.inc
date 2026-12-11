@@ -34,7 +34,8 @@ initial_player_y = ground_level
 ; player movement constants
 jump_strength = 250 
 player_gravity = 1 
-failed_answer_delay = 30 
+failed_answer_delay = 60
+natural_answer_delay = 30 
 ; HUD sprite location constants
 score_coord_x = 0
 score_coord_y = 0
@@ -46,8 +47,8 @@ answers_coord_x = 13
 answers_coord_y = 13
 
 ; difficulty
-difficulty_inc_threshold = 20  ; how many points are needed between each difficulty-up
-initial_spawn_rate = %10111100 ; 2-frame offset, 60 frames base 
+difficulty_inc_threshold = 2  ; how many points are needed between each difficulty-up
+initial_spawn_rate = %11100000 ; 224 frames base 
 spawn_rate_offset = $05 ; each time a new spawn
 s_enemy_hitbox_y = 186
 t_enemy_hitbox_y = 180

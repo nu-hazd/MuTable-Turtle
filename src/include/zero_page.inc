@@ -24,7 +24,7 @@
     score: .res 1 ; score
     difficulty_increase_accumulator: .res 1 ; when it reaches a threshold, the enemy spawn rate increases
     ; enemy variables
-    enemy_status: .res 1  ; 7:5 on-screen flags, 4:2 enemy type flags, 1:0 active enemy index 
+    enemy_status: .res 1  ; 7:5 on-screen flags 0 means off-screen, 1 means on screen, 4:2 enemy type flags, 1:0 active enemy index, 
     enemy_pos_x: .res 3; store enemy horizontal positions in zero page to avoid reading OAM
     enemy_spawn_rate: .res 1 ; current spawn rate in frames
     next_spawn_time: .res 1 ; calculated by spawn_rate +- offset
