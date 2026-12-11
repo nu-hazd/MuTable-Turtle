@@ -144,26 +144,30 @@
 .proc update_enemies
     LDX #00
     move_enemy:
-        ; TXA
-        ; TAY ; save index position in Y reg
-        ; update zero page, logical, values
+        TXA
+        PHA 
+        LDA #%10000000
+        get_active_bit:
+            CPX #$00
+            BEQ check_active_bit
+            LSR 
+            DEX
+            JMP get_active_bit
+        check_active_bit:
+            AND enemy_status
+            BNE process_enemy
+            PLA
+            TAX
+            JMP next_enemy
+        process_enemy:
+        PLA
+        TAX
         LDA enemy_pos_x, X
         SEC
         SBC scroll_speed 
         STA enemy_pos_x, X 
-        ; check if current X is active enemy index, if so, check collision
-        ;       %00000000   A
-        ; xor   %11110000   enemy status
-        ;       %11110000   A
-        ; and   %00000011   
-        ;       %00000000   zero carry will be clear if not current enemy
-        TXA
-        EOR enemy_status
-        AND #%00000011       ; inspect only the two index bits
-        BNE check_hide_enemy ; different indexes: skip collision
         TXA 
         TAY
-
         ; xxxABC YZ ; we cant to check A, B or C based on numerical YZ value, at this point, A contains 0, 1 or 2
         ; xxxxx1 xx we want to start the mask at index 2, shift it left YZ times
         LDA #%00010000
@@ -200,7 +204,7 @@
             JSR lose
         check_hide_enemy:
             LDA enemy_pos_x, X
-            CMP #00 ; check if the current enemy's position is at the edge of the screen
+            CMP #04 ; check if the current enemy's position is at the edge of the screen
             BCS horizontal_movement ; if it is still more than 2, continue with movement
             JSR hide_enemy
         ; check if we want to spawn an enemy
@@ -218,6 +222,7 @@
         STA $028f, X ; move body horizontally
         TYA
         TAX ; restore loop index
+        next_enemy:
         INX
         CPX #03
         BNE move_enemy
@@ -324,9 +329,7 @@
             STA $0289, X ; store previously decided head tile name into OAM
         LDA #$00
         STA spawn_timer
-        JSR get_random_2to9
-        CLC
-        ADC enemy_spawn_rate
+        LDA enemy_spawn_rate
         STA next_spawn_time
         JMP return
     not_found:
